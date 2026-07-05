@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Школа · Калуга — статус монолитного каркаса</title>
+<script>
+  window.__fail = function(t){
+    var el = document.getElementById('msg');
+    if(el){ el.textContent = t; el.classList.add('err'); }
+    else { setTimeout(function(){ window.__fail(t); }, 200); }
+  };
+  window.onerror = function(m){ window.__fail('Ошибка: ' + m); };
+</script>
+<script>
+/* ══════ НАСТРОЙКА ОБЩЕЙ БАЗЫ ЧЕРЕЗ ЯНДЕКС.ДИСК (необязательно) ══════
+   Чтобы вся команда видела ОДНИ И ТЕ ЖЕ статусы, даты, акты и журнал,
+   а фото и сканы автоматически складывались на общий Яндекс.Диск:
+   1) создайте ОТДЕЛЬНЫЙ служебный Яндекс-аккаунт под объект;
+   2) под ним откройте yandex.ru/dev/disk/poligon и нажмите
+      «Получить OAuth-токен»;
+   3) вставьте токен сюда вместо null, например:
+      window.YADISK_TOKEN = 'y0_AgAAAAB...';
+   Подробно — в файле ИНСТРУКЦИЯ.txt (вариант Б).
+   Пока стоит null — приложение работает автономно, как раньше. */
+window.YADISK_TOKEN = null;
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Oswald:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0A0E14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<style>
+  :root{
+    --bg:#0A0E14; --rail:#0F1520; --card:#121A28; --card2:#16202F;
+    --line:rgba(148,163,184,.14); --line2:rgba(148,163,184,.24);
+    --text:#EAF0F7; --mut:#8A97A8; --mut2:#5C6A7D;
+    --blue:#2563EB; --blue2:#3F82F8; --yellow:#EAB308; --green:#16A34A; --gray:#9AA3AF;
+    --danger:#F87171;
+    --r-card:14px; --r-ctl:10px;
+    --disp:'Unbounded','Golos Text',system-ui,sans-serif;
+    --body:'Golos Text',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--body);-webkit-text-size-adjust:100%;}
+  #app{display:flex;height:100%;}
+  ::selection{background:rgba(63,130,248,.35);}
+  :focus-visible{outline:2px solid var(--blue2);outline-offset:2px;border-radius:6px;}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+
+  /* ───── левая панель ───── */
+  #rail{width:352px;flex:0 0 352px;background:linear-gradient(180deg,var(--rail),#0C111B 70%);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+  .sect{padding:15px 18px;border-bottom:1px solid var(--line);animation:rise .5s ease both;}
+  .sect:nth-child(2){animation-delay:.05s}.sect:nth-child(3){animation-delay:.1s}
+  .sect:nth-child(4){animation-delay:.15s}.sect:nth-child(5){animation-delay:.2s}
+  .sect:nth-child(6){animation-delay:.25s}.sect:nth-child(7){animation-delay:.3s}
+  .sect:nth-child(8){animation-delay:.35s}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .cap{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:8px;}
+  .cap::after{content:'';flex:1;height:1px;background:var(--line);}
+  .cap .capBtn{margin-left:auto;flex:0 0 auto;order:3;}
+
+  .head{display:flex;align-items:center;gap:14px;padding:18px 18px 16px;border-bottom:1px solid var(--line);}
+  .head .tt{flex:1;min-width:0;}
+  .eyebrow{font-size:10px;letter-spacing:.18em;color:var(--mut);text-transform:uppercase;font-weight:600;margin-bottom:6px;}
+  h1{font-family:var(--disp);font-weight:700;font-size:19px;line-height:1.15;margin:0;letter-spacing:.01em;}
+  .sub{font-size:12px;color:var(--mut);margin-top:5px;line-height:1.45;}
+  .ring{position:relative;width:66px;height:66px;flex:0 0 auto;}
+  .ring svg{transform:rotate(-90deg);display:block;}
+  .ring .track{stroke:#1B2534;}
+  .ring .fg{stroke:url(#gradRing);transition:stroke-dashoffset .7s cubic-bezier(.22,1,.36,1);}
+  .ring .pc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:.02em;}
+  .ring .lbl{position:absolute;left:0;right:0;bottom:-15px;text-align:center;font-size:9px;letter-spacing:.12em;color:var(--mut2);text-transform:uppercase;}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 14px;margin:7px 0;border:1px solid var(--line2);border-radius:var(--r-ctl);background:var(--card);font:inherit;font-size:13.5px;font-weight:500;color:var(--text);cursor:pointer;transition:transform .12s ease,background .15s,border-color .15s;}
+  .btn:hover{background:var(--card2);border-color:rgba(148,163,184,.36);}
+  .btn:active{transform:translateY(1px);}
+  .btn.primary{background:linear-gradient(135deg,var(--blue),var(--blue2));border-color:transparent;font-weight:600;box-shadow:0 6px 18px -8px rgba(37,99,235,.7);}
+  .btn.primary:hover{filter:brightness(1.08);}
+  .btn.danger:hover{border-color:rgba(248,113,113,.5);color:#FCA5A5;}
+  .btn.mini{padding:9px 12px;font-size:12.5px;margin:5px 0;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .btnRow{display:flex;gap:8px;}
+  .btnRow .btn{margin:7px 0 0;}
+
+  .sw{display:flex;align-items:center;gap:11px;padding:7px 0;cursor:pointer;font-size:13.5px;color:var(--text);}
+  .sw input{position:absolute;opacity:0;width:0;height:0;}
+  .sw .tr{width:38px;height:22px;border-radius:11px;background:#1B2534;border:1px solid var(--line2);position:relative;flex:0 0 auto;transition:background .18s,border-color .18s;}
+  .sw .tr::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#8A97A8;transition:transform .18s,background .18s;}
+  .sw input:checked + .tr{background:rgba(37,99,235,.35);border-color:var(--blue2);}
+  .sw input:checked + .tr::after{transform:translateX(16px);background:#fff;}
+  .sw input:focus-visible + .tr{outline:2px solid var(--blue2);outline-offset:2px;}
+  .swNote{font-size:11.5px;color:var(--mut2);line-height:1.45;margin:2px 0 0 49px;}
+
+  .selRow{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mut);}
+  select{flex:1;appearance:none;-webkit-appearance:none;padding:9px 32px 9px 11px;border:1px solid var(--line2);border-radius:var(--r-ctl);background:var(--card) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="%238A97A8" stroke-width="1.6" stroke-linecap="round"/></svg>') right 11px center no-repeat;color:var(--text);font:inherit;font-size:13px;cursor:pointer;}
+
+  .bwrap{display:flex;gap:9px;align-items:stretch;}
+  .facade{writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;letter-spacing:.22em;color:var(--mut2);text-transform:uppercase;display:flex;align-items:center;justify-content:center;border-left:2px solid var(--blue2);padding-left:5px;flex:0 0 auto;}
+  #bmap{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+  .bt{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 9px 9px;cursor:pointer;transition:transform .14s ease,border-color .15s,background .15s;min-width:0;}
+  .bt:hover{transform:translateY(-2px);border-color:rgba(148,163,184,.4);background:var(--card2);}
+  .bt:active{transform:none;}
+  .bt.off{opacity:.32;pointer-events:none;}
+  .bt .num{font-family:var(--disp);font-weight:700;font-size:15px;line-height:1;margin-bottom:7px;}
+  .bt .br{margin-top:5px;}
+  .bt .brL{display:flex;justify-content:space-between;align-items:baseline;font-size:8.5px;letter-spacing:.08em;color:var(--mut2);text-transform:uppercase;}
+  .bt .brL b{font-size:10.5px;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0;}
+  .bt .bar{height:4px;border-radius:2px;background:#1B2534;margin-top:3px;overflow:hidden;}
+  .bt .bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--blue2));transition:width .6s cubic-bezier(.22,1,.36,1);}
+  .bt .bar i.full{background:linear-gradient(90deg,#15803D,var(--green));}
+  .mapNote{font-size:11px;color:var(--mut2);margin-top:9px;line-height:1.5;}
+  #totLine{font-size:12px;color:var(--mut);margin-top:8px;}
+  #totLine b{color:var(--text);font-variant-numeric:tabular-nums;}
+  .homeBtn{border:1px solid var(--line2);background:var(--card);color:var(--mut);border-radius:8px;font:inherit;font-size:11px;padding:4px 9px;cursor:pointer;transition:color .15s,border-color .15s;}
+  .homeBtn:hover{color:var(--text);border-color:rgba(148,163,184,.4);}
+
+  .lg{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .chip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:11.5px;color:var(--mut);line-height:1.2;}
+  .chip .dot{width:9px;height:9px;border-radius:3px;flex:0 0 auto;}
+  .chip b{margin-left:auto;color:var(--text);font-variant-numeric:tabular-nums;font-weight:600;font-size:12.5px;}
+  .totalRow{font-size:11.5px;color:var(--mut2);margin-top:8px;}
+  .totalRow b{color:var(--mut);}
+
+  #dEmpty{font-size:12.5px;color:var(--mut2);line-height:1.55;}
+  #dName{font-size:13px;font-weight:600;line-height:1.45;color:var(--text);}
+  #dWhere{font-size:11.5px;color:var(--mut);margin:4px 0 11px;line-height:1.5;}
+  #dLast{font-size:11px;color:var(--mut2);margin:9px 0 0;line-height:1.45;}
+  .gTag{display:inline-flex;align-items:center;gap:6px;background:rgba(37,99,235,.14);border:1px solid rgba(63,130,248,.45);color:#B9D2FF;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:600;margin-bottom:9px;}
+  .stbtns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:6px;}
+  .stbtns button{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:9px;border:1px solid var(--line2);background:var(--card);font:inherit;font-size:11.5px;line-height:1.25;color:var(--mut);cursor:pointer;text-align:left;transition:border-color .15s,color .15s,background .15s;}
+  .stbtns button:hover{color:var(--text);border-color:rgba(148,163,184,.4);}
+  .stbtns button .dot{width:10px;height:10px;border-radius:3px;flex:0 0 auto;}
+  .stbtns button.on{color:var(--text);background:var(--card2);border-color:var(--c,#fff);box-shadow:0 0 0 1px var(--c,#fff) inset;font-weight:600;}
+  .fld{margin:9px 0 0;}
+  .fld label{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2);font-weight:600;margin-bottom:5px;}
+  .fld input,.fld textarea{width:100%;padding:9px 10px;border:1px solid var(--line2);border-radius:var(--r-ctl);background:var(--card);color:var(--text);font:inherit;font-size:13px;transition:border-color .15s;color-scheme:dark;}
+  .fld input:focus,.fld textarea:focus{border-color:var(--blue2);outline:none;}
+  .fld textarea{resize:vertical;min-height:46px;line-height:1.4;}
+  .fld2{display:flex;gap:8px;}
+  .fld2 .fld{flex:1;}
+
+  /* вложения */
+  .attSec{margin-top:13px;padding-top:11px;border-top:1px dashed var(--line);}
+  .attHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2);font-weight:600;}
+  .attAdd{border:1px solid var(--line2);background:var(--card);color:var(--mut);border-radius:7px;font:inherit;font-size:11px;padding:4px 9px;cursor:pointer;flex:0 0 auto;}
+  .attAdd:hover{color:var(--text);border-color:rgba(148,163,184,.4);}
+  .attNote{font-size:10.5px;color:var(--mut2);margin-top:5px;line-height:1.45;}
+  .attList{margin-top:7px;display:flex;flex-direction:column;gap:6px;}
+  .attItem{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 8px;}
+  img.attTh{object-fit:cover;}
+  .attTh{width:40px;height:40px;border-radius:7px;background:#1B2534;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:17px;border:none;}
+  .attNm{flex:1;min-width:0;font-size:11.5px;color:var(--text);line-height:1.35;word-break:break-all;}
+  .attNm span{display:block;color:var(--mut2);font-size:10px;}
+  .attBtn{border:1px solid var(--line2);background:transparent;color:var(--mut);border-radius:7px;font:inherit;font-size:10.5px;padding:4px 8px;cursor:pointer;flex:0 0 auto;}
+  .attBtn:hover{color:var(--text);}
+  .attBtn.del:hover{color:#FCA5A5;border-color:rgba(248,113,113,.5);}
+
+  /* доступ и журнал */
+  .role{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;border-radius:7px;padding:3px 9px;margin-left:8px;vertical-align:1px;}
+  .role.ed{background:rgba(22,163,74,.16);border:1px solid rgba(22,163,74,.5);color:#86EFAC;}
+  .role.vw{background:rgba(234,179,8,.13);border:1px solid rgba(234,179,8,.5);color:#FDE68A;}
+  #accessBox{margin-top:10px;padding:11px;border:1px dashed var(--line2);border-radius:11px;background:rgba(18,26,40,.5);}
+  details.logD{margin-top:12px;}
+  details.logD summary{cursor:pointer;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2);font-weight:600;list-style:none;display:flex;align-items:center;gap:7px;}
+  details.logD summary::before{content:'▸';transition:transform .15s;}
+  details.logD[open] summary::before{transform:rotate(90deg);}
+  #logList{margin-top:9px;max-height:190px;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px;}
+  .logE{font-size:11px;line-height:1.5;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;}
+  .logE b{color:var(--text);font-weight:600;}
+  .logE .lt{color:var(--mut2);font-variant-numeric:tabular-nums;}
+
+  #msg{margin:auto 0 0;padding:11px 18px;font-size:11.5px;color:var(--mut);line-height:1.5;border-top:1px solid var(--line);min-height:20px;}
+  #msg.err{color:#FCA5A5;}
+
+  /* ───── вьюпорт ───── */
+  #viewer{flex:1;position:relative;min-width:0;overflow:hidden;touch-action:none;background:radial-gradient(1200px 700px at 65% 30%,#101826 0%,var(--bg) 60%);}
+  #viewer canvas{display:block;}
+  #viewer.drag{outline:3px dashed var(--blue2);outline-offset:-8px;}
+  #hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5C6A7D;text-align:center;font-size:14.5px;line-height:1.7;pointer-events:none;padding:0 24px;}
+  #hint span{max-width:400px;}
+  #hint b{color:#8A97A8;font-weight:600;}
+  #btnMulti{position:absolute;top:14px;right:14px;z-index:6;display:none;align-items:center;gap:8px;border:1px solid var(--line2);background:rgba(13,19,30,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--mut);border-radius:999px;font:inherit;font-size:12px;font-weight:600;padding:9px 15px;cursor:pointer;transition:color .15s,border-color .15s,background .15s;}
+  #btnMulti::before{content:'';width:9px;height:9px;border-radius:3px;border:1.5px solid currentColor;}
+  #btnMulti.on{color:#B9D2FF;border-color:var(--blue2);background:rgba(37,99,235,.25);}
+  #btnMulti.on::before{background:var(--blue2);border-color:var(--blue2);}
+
+  #tip{position:absolute;display:none;pointer-events:auto;z-index:5;background:rgba(13,19,30,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line2);color:var(--text);font-size:12px;line-height:1.5;border-radius:11px;padding:9px 12px;max-width:290px;box-shadow:0 12px 32px -8px rgba(0,0,0,.6);}
+  #tip .tName{font-weight:600;font-size:12px;}
+  #tip .tSt{display:flex;align-items:center;gap:7px;margin-top:3px;font-size:11.5px;}
+  #tip .tSt .dot{width:8px;height:8px;border-radius:2.5px;}
+  #tip .tLine{color:var(--mut);font-size:11px;margin-top:1px;}
+  #tip .tipThumbs{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;}
+  #tip .tipTh{width:46px;height:46px;border-radius:7px;background:#1B2534;border:1px solid var(--line2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--mut);object-fit:cover;}
+  #tip .tipTh:hover{border-color:var(--blue2);}
+  #tip .tipTh.more{cursor:default;font-size:12px;}
+  #tip .tG{color:#B9D2FF;font-size:11px;margin-top:3px;font-weight:600;}
+
+  @media (max-width:860px){
+    #app{flex-direction:column;}
+    #rail{width:100%;flex:0 0 auto;max-height:55%;border-right:none;border-bottom:1px solid var(--line);}
+    #viewer{flex:1 1 auto;}
+    .head{padding:14px 16px 12px;}
+    .sect{padding:13px 16px;}
+  }
+  /* на сенсорных: крупнее поля, чтобы iOS не зумил при фокусе */
+  @media (pointer:coarse){
+    .fld input,.fld textarea,select,#userName{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+  <div id="app">
+    <aside id="rail">
+      <div class="head">
+        <div class="tt">
+          <div class="eyebrow">Школа · г. Калуга · Монолит</div>
+          <h1>Статус каркаса</h1>
+          <div class="sub">Клик — статус и карточка. Ctrl+клик или кнопка «Мультивыбор» — выделение нескольких элементов в группу.</div>
+        </div>
+        <div class="ring">
+          <svg width="66" height="66" viewBox="0 0 66 66">
+            <defs>
+              <linearGradient id="gradRing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#22C55E"/>
+              </linearGradient>
+            </defs>
+            <circle class="track" cx="33" cy="33" r="27" fill="none" stroke-width="7"/>
+            <circle class="fg" id="ringFg" cx="33" cy="33" r="27" fill="none" stroke-width="7" stroke-linecap="round"
+                    stroke-dasharray="169.65" stroke-dashoffset="169.65"/>
+          </svg>
+          <div class="pc" id="ringPct">0%</div>
+          <div class="lbl">Готовность</div>
+        </div>
+      </div>
+
+      <div class="sect">
+        <button class="btn primary" id="btnLoad">Загрузить модель школы</button>
+        <button class="btn" id="btnDemo">Открыть демо-модель</button>
+      </div>
+
+      <div class="sect">
+        <div class="cap">Правила</div>
+        <label class="sw"><input type="checkbox" id="chkQuick" checked><span class="tr"></span>Клик переключает статус</label>
+        <label class="sw"><input type="checkbox" id="chkLabels" checked><span class="tr"></span>Подписи блоков над моделью</label>
+      </div>
+
+      <div class="sect">
+        <div class="cap">Блоки — вид сверху <button class="homeBtn capBtn" id="btnHome" title="Показать всю школу">⌂ Вся школа</button></div>
+        <div class="selRow" style="margin-bottom:11px">Готово, если:
+          <select id="metricSel">
+            <option value="1" selected>построено</option>
+            <option value="2">исполнительная подписана</option>
+            <option value="3">КС-2 подписан</option>
+          </select>
+        </div>
+        <div class="bwrap">
+          <div class="facade">Фасад · вход</div>
+          <div id="bmap"></div>
+        </div>
+        <div class="mapNote">Проценты — по объёму бетона (м³), не по числу элементов. Верхняя шкала — нулевой цикл, нижняя — выше нуля. Нажмите на блок, чтобы подлететь.</div>
+        <div id="totLine"></div>
+      </div>
+
+      <div class="sect">
+        <div class="cap">Статусы</div>
+        <div class="lg" id="summary"></div>
+        <div class="totalRow">Всего элементов: <b id="count">0</b><span id="countVol"></span></div>
+      </div>
+
+      <div class="sect">
+        <div class="cap">Выбор</div>
+        <div id="dEmpty">Нажмите на элемент модели. Ctrl+клик (или «Мультивыбор» в правом верхнем углу сцены) — выделить несколько и объединить в группу с общей датой заливки, актами и КС-2.</div>
+        <div id="dBody" style="display:none">
+          <div id="dGroupTag" class="gTag" style="display:none"></div>
+          <div id="dName"></div>
+          <div id="dWhere"></div>
+          <div id="dGroupBar" style="display:none">
+            <div class="fld"><label>Название группы</label><input type="text" id="gName" placeholder="Например: Захватка 15.05, стены и колонны"></div>
+          </div>
+          <div id="dMultiBar" style="display:none">
+            <button class="btn mini primary" id="btnMakeGroup">Объединить в группу</button>
+          </div>
+          <div class="stbtns" id="dBtns"></div>
+          <div id="dFields">
+            <div class="fld">
+              <label>Дата постройки (заливки)</label>
+              <input type="date" id="fBd">
+            </div>
+            <div class="fld">
+              <label>Акты освидетельствования скрытых работ</label>
+              <textarea id="fActs" rows="2" placeholder="АОСР №12 от 05.03.2026; №14 от 20.03.2026"></textarea>
+            </div>
+            <div class="fld2">
+              <div class="fld">
+                <label>КС-2 №</label>
+                <input type="text" id="fKn" placeholder="№">
+              </div>
+              <div class="fld">
+                <label>КС-2 дата</label>
+                <input type="date" id="fKd">
+              </div>
+            </div>
+            <div class="attSec">
+              <div class="attHead">Фото и видео (построено)<button class="attAdd" data-cat="photo" type="button">+ Добавить</button></div>
+              <div class="attList" id="attListPhoto"></div>
+            </div>
+            <div class="attSec">
+              <div class="attHead">Исполнительная документация<button class="attAdd" data-cat="exec" type="button">+ Добавить</button></div>
+              <div class="attNote">АОСР, исполнительные схемы, паспорта качества, лабораторные заключения. № и дата акта распознаются из скана автоматически.</div>
+              <div class="attList" id="attListExec"></div>
+            </div>
+            <div class="attSec">
+              <div class="attHead">КС-2<button class="attAdd" data-cat="ks2" type="button">+ Добавить</button></div>
+              <div class="attNote">№ и дата КС-2 распознаются из скана автоматически.</div>
+              <div class="attList" id="attListKs2"></div>
+            </div>
+          </div>
+          <div id="dLast"></div>
+          <div class="btnRow" id="dGroupOps" style="display:none">
+            <button class="btn mini danger" id="btnDisband">Расформировать группу</button>
+          </div>
+          <button class="btn mini" id="btnClearSel" style="margin-top:9px">Снять выделение</button>
+        </div>
+      </div>
+
+      <div class="sect">
+        <div class="cap">Доступ и журнал</div>
+        <div class="fld" style="margin-top:0">
+          <label>Ваше имя <span id="roleBadge"></span></label>
+          <input type="text" id="userName" placeholder="Иванов И.И." autocomplete="name">
+        </div>
+        <div class="swNote" style="margin-left:0;margin-bottom:8px" id="cloudState">Яндекс.Диск: не настроен — данные в этом браузере и в файлах прогресса (см. ИНСТРУКЦИЯ.txt, вариант Б).</div>
+        <button class="btn mini" id="btnAccess">Настройки доступа</button>
+        <div id="accessBox" style="display:none">
+          <label class="sw" style="padding-top:0"><input type="checkbox" id="chkRestrict"><span class="tr"></span>Редактируют только из списка</label>
+          <div class="fld"><label>Кто может редактировать (по одному в строке)</label><textarea id="edNames" rows="3" placeholder="Иванов И.И.&#10;Петров П.П."></textarea></div>
+          <div class="fld"><label>PIN для этих настроек (пусто — без PIN)</label><input type="password" id="edPin" inputmode="numeric" placeholder="••••"></div>
+          <button class="btn mini primary" id="btnAccessSave">Сохранить доступ</button>
+        </div>
+        <details class="logD" id="logWrap">
+          <summary>Журнал изменений <span id="logCount"></span></summary>
+          <div id="logList"></div>
+        </details>
+      </div>
+
+      <div class="sect">
+        <div class="cap">Отчёты</div>
+        <div class="selRow" style="margin-bottom:9px">Область:
+          <select id="repScope">
+            <option value="all" selected>вся школа</option>
+            <option value="1">Блок 1</option><option value="2">Блок 2</option><option value="3">Блок 3</option>
+            <option value="4">Блок 4</option><option value="5">Блок 5</option><option value="6">Блок 6</option>
+            <option value="7">Блок 7</option><option value="8">Блок 8</option><option value="9">Блок 9</option>
+          </select>
+        </div>
+        <div class="btnRow">
+          <button class="btn mini" id="btnRepXlsx" type="button">Excel (.xlsx)</button>
+          <button class="btn mini" id="btnRepPdf" type="button">PDF (печать)</button>
+        </div>
+        <div class="swNote" style="margin-left:0">Excel — редактируемые таблицы и сводки. PDF — оформленный отчёт с диаграммами, фото и миниатюрами документов: в окне печати выберите «Сохранить как PDF».</div>
+      </div>
+
+      <div class="sect">
+        <div class="cap">Обмен прогрессом</div>
+        <button class="btn" id="btnSave">Скачать файл прогресса</button>
+        <button class="btn" id="btnImport">Открыть файл прогресса</button>
+        <button class="btn danger" id="btnReset">Сбросить всё</button>
+        <div class="swNote" style="margin-left:0">Статусы, даты, группы, доступ и журнал сохраняются в браузере и уходят в файл прогресса целиком.</div>
+      </div>
+
+      <div id="msg"></div>
+    </aside>
+
+    <main id="viewer">
+      <div id="hint"><span>Нажмите <b>«Загрузить модель школы»</b> и выберите файл <b>shkola-model.glb</b>,<br>или перетащите его сюда.<br><br>Проверить, что всё работает, можно на демо-модели.</span></div>
+      <button id="btnMulti" type="button">Мультивыбор</button>
+      <div id="tip"></div>
+    </main>
+  </div>
+
+  <input id="fileInput" type="file" accept=".glb,.gltf" hidden>
+  <input id="progressInput" type="file" accept=".json,application/json" hidden>
+  <input id="attInPhoto" type="file" accept="image/*,video/*" multiple hidden>
+  <input id="attInExec" type="file" accept="image/*,application/pdf,.pdf" multiple hidden>
+  <input id="attInKs2" type="file" accept="image/*,application/pdf,.pdf" multiple hidden>
+
+  <!-- 3D-библиотеки: пробуем несколько CDN по очереди (устойчивость к блокировкам) -->
+  <script>
+  (function(){
+    var FILES = [
+      ['three@0.137.0/build/three.min.js', true],
+      ['three@0.137.0/examples/js/controls/OrbitControls.js', true],
+      ['three@0.137.0/examples/js/loaders/GLTFLoader.js', false],
+      ['three@0.137.0/examples/js/loaders/DRACOLoader.js', false]
+    ];
+    var CDNS = ['https://cdn.jsdelivr.net/npm/', 'https://unpkg.com/'];
+    function next(i){
+      if(i >= FILES.length){
+        window.__libsReady = true;
+        if(window.__onLibs) window.__onLibs();
+        return;
+      }
+      var ci = 0;
+      (function attempt(){
+        if(ci >= CDNS.length){
+          if(FILES[i][1]) window.__fail('Не удалось загрузить 3D-движок ни с одного сервера. Проверьте интернет и обновите страницу.');
+          next(i + 1); return;
+        }
+        var s = document.createElement('script');
+        s.src = CDNS[ci] + FILES[i][0];
+        s.onload = function(){ next(i + 1); };
+        s.onerror = function(){ ci++; attempt(); };
+        document.head.appendChild(s);
+      })();
+    }
+    next(0);
+  })();
+  </script>
+
+  <script>
+  window.__startApp = function(){
+  try {
+    if(typeof THREE === 'undefined'){ window.__fail('3D-движок не загрузился. Проверьте интернет и обновите страницу.'); return; }
+
+    // ---- элементы интерфейса ----
+    var viewer = document.getElementById('viewer');
+    var msgEl = document.getElementById('msg');
+    var summaryEl = document.getElementById('summary');
+    var countEl = document.getElementById('count');
+    var hintEl = document.getElementById('hint');
+    var tipEl = document.getElementById('tip');
+    var bmapEl = document.getElementById('bmap');
+    var totLineEl = document.getElementById('totLine');
+    var ringFg = document.getElementById('ringFg');
+    var ringPct = document.getElementById('ringPct');
+    var metricSel = document.getElementById('metricSel');
+    var fileInput = document.getElementById('fileInput');
+    var progressInput = document.getElementById('progressInput');
+    var chkQuick = document.getElementById('chkQuick');
+    var chkLabels = document.getElementById('chkLabels');
+    var btnMulti = document.getElementById('btnMulti');
+    var dEmpty = document.getElementById('dEmpty');
+    var dBody = document.getElementById('dBody');
+    var dGroupTag = document.getElementById('dGroupTag');
+    var dNameEl = document.getElementById('dName');
+    var dWhereEl = document.getElementById('dWhere');
+    var dGroupBar = document.getElementById('dGroupBar');
+    var dMultiBar = document.getElementById('dMultiBar');
+    var dBtnsEl = document.getElementById('dBtns');
+    var dFields = document.getElementById('dFields');
+    var dLast = document.getElementById('dLast');
+    var dGroupOps = document.getElementById('dGroupOps');
+    var gNameEl = document.getElementById('gName');
+    var fBd = document.getElementById('fBd');
+    var fActs = document.getElementById('fActs');
+    var fKn = document.getElementById('fKn');
+    var fKd = document.getElementById('fKd');
+    var userNameEl = document.getElementById('userName');
+    var roleBadge = document.getElementById('roleBadge');
+    var accessBox = document.getElementById('accessBox');
+    var chkRestrict = document.getElementById('chkRestrict');
+    var edNames = document.getElementById('edNames');
+    var edPin = document.getElementById('edPin');
+    var logList = document.getElementById('logList');
+    var logCount = document.getElementById('logCount');
+
+    // ---- статусы ----
+    var STATUS = [
+      { key:0, label:'Не начато',                color:0xb0b6bf, css:'#9AA3AF' },
+      { key:1, label:'Построено',                color:0x2563eb, css:'#2563EB' },
+      { key:2, label:'Исполнительная подписана', color:0xeab308, css:'#EAB308' },
+      { key:3, label:'КС-2 подписан',            color:0x16a34a, css:'#16A34A' }
+    ];
+    function makeMat(c, ei){
+      return new THREE.MeshLambertMaterial({ color:c, emissive:c, emissiveIntensity:(ei||0.62), side:THREE.DoubleSide });
+    }
+    var statusMat = {}, statusMatSel = {};
+    STATUS.forEach(function(st){
+      statusMat[st.key] = makeMat(st.color);
+      statusMatSel[st.key] = makeMat(st.color, 0.95);
+    });
+
+    // ---- сцена ----
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a0e14);
+    var camera = new THREE.PerspectiveCamera(60, 1, 0.01, 1e7);
+    camera.position.set(60, 50, 60);
+    var renderer = new THREE.WebGLRenderer({ antialias:true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    viewer.appendChild(renderer.domElement);
+    var controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c2cf, 0.5));
+    var dirLight = new THREE.DirectionalLight(0xffffff, 0.22);
+    dirLight.position.set(1, 2, 1.5);
+    scene.add(dirLight);
+
+    // ---- состояние ----
+    var modelRoot = null, helpers = null, labelsGroup = null;
+    var meshes = [], statuses = [], meta = [], info = [];
+    var groups = [];          // {name, members:[idx], bd, acts, kn, kd}
+    var vols = [];            // объём каждого элемента, м3
+    var totalVol = 0;
+    var groupOf = [];         // groupOf[i] = индекс группы или -1
+    var logArr = [];          // {t,u,a,e,d}
+    var access = { restrict:false, editors:[], pin:'' };
+    var blockBox = {};
+    var homeView = null;
+    var signature = '';
+    var quick = true, selMode = false;
+    var selSet = new Set(), primary = -1, curGroup = -1;
+    var hoverHi = new Set();
+    var metric = 1;
+
+    var raycaster = new THREE.Raycaster();
+    var pointer = new THREE.Vector2();
+
+    function blankMeta(){ return { bd:'', acts:'', kn:'', kd:'', att:[] }; }
+    function hashPin(s){ var x=5381; s=String(s); for(var i=0;i<s.length;i++){ x=((x<<5)+x+s.charCodeAt(i))>>>0; } return String(x); }
+
+    // ---- пользователь и права ----
+    function currentUser(){ return (userNameEl.value || '').trim(); }
+    try { userNameEl.value = localStorage.getItem('shkola-user') || ''; } catch(e){}
+    userNameEl.addEventListener('change', function(){
+      try { localStorage.setItem('shkola-user', currentUser()); } catch(e){}
+      updateRole();
+    });
+    function canEdit(){
+      if(!access.restrict) return true;
+      var u = currentUser().toLowerCase();
+      return !!u && access.editors.some(function(n){ return n.toLowerCase() === u; });
+    }
+    function ensureEdit(){
+      if(canEdit()) return true;
+      setMsg('Режим просмотра: редактировать могут только пользователи из списка. Укажите своё имя из списка или обратитесь к администратору файла.', true);
+      return false;
+    }
+    function updateRole(){
+      if(!access.restrict){ roleBadge.innerHTML = '<span class="role ed">редактор</span>'; return; }
+      roleBadge.innerHTML = canEdit() ? '<span class="role ed">редактор</span>' : '<span class="role vw">только просмотр</span>';
+    }
+
+    // ---- журнал ----
+    function fmtTs(t){
+      var d = new Date(t);
+      function p(n){ return (n < 10 ? '0' : '') + n; }
+      return p(d.getDate()) + '.' + p(d.getMonth() + 1) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    }
+    function addLog(action, target, detail){
+      logArr.unshift({ t:Date.now(), u:currentUser() || 'без имени', a:action, e:target || '', d:detail || '' });
+      if(logArr.length > 1500) logArr.length = 1500;
+      renderLog();
+      scheduleSave();
+    }
+    function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function renderLog(){
+      logCount.textContent = logArr.length ? '· ' + logArr.length : '';
+      var h = '';
+      for(var i = 0; i < Math.min(logArr.length, 40); i++){
+        var L = logArr[i];
+        h += '<div class="logE"><span class="lt">' + fmtTs(L.t) + '</span> · <b>' + esc(L.u) + '</b> · ' + esc(L.a) +
+             (L.e ? ': ' + esc(L.e) : '') + (L.d ? ' <span class="lt">(' + esc(L.d) + ')</span>' : '') + '</div>';
+      }
+      logList.innerHTML = h || '<div class="logE">Пока пусто.</div>';
+    }
+    function lastEditOf(name){
+      for(var i = 0; i < logArr.length; i++){
+        if(logArr[i].e && logArr[i].e.indexOf(name) !== -1) return logArr[i];
+      }
+      return null;
+    }
+
+    // ---- загрузчики ----
+    var gltfLoader = null;
+    if (typeof THREE.GLTFLoader !== 'undefined') {
+      gltfLoader = new THREE.GLTFLoader();
+      try {
+        if (typeof THREE.DRACOLoader !== 'undefined') {
+          var draco = new THREE.DRACOLoader();
+          draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.137.0/examples/js/libs/draco/');
+          gltfLoader.setDRACOLoader(draco);
+        }
+      } catch(e){}
+    }
+
+    // ---- служебное ----
+    function setMsg(text, isError){
+      msgEl.textContent = text || '';
+      msgEl.classList.toggle('err', !!isError);
+    }
+    function resize(){
+      var w = viewer.clientWidth, h = viewer.clientHeight;
+      if(!w || !h) return;
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+
+    var flyAnim = null;
+    function flyTo(pos, target){
+      flyAnim = { t0:performance.now(), dur:700,
+        p0:camera.position.clone(), p1:pos.clone(),
+        c0:controls.target.clone(), c1:target.clone() };
+    }
+    controls.addEventListener('start', function(){ flyAnim = null; });
+
+    function animate(now){
+      requestAnimationFrame(animate);
+      if(flyAnim){
+        var k = Math.min(1, (now - flyAnim.t0) / flyAnim.dur);
+        var e = 1 - Math.pow(1 - k, 3);
+        camera.position.lerpVectors(flyAnim.p0, flyAnim.p1, e);
+        controls.target.lerpVectors(flyAnim.c0, flyAnim.c1, e);
+        if(k >= 1) flyAnim = null;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    resize(); requestAnimationFrame(animate);
+
+    function clearModel(){
+      if(modelRoot) scene.remove(modelRoot);
+      if(helpers) scene.remove(helpers);
+      if(labelsGroup) scene.remove(labelsGroup);
+      modelRoot = null; helpers = null; labelsGroup = null;
+      meshes = []; statuses = []; meta = []; info = []; vols = []; totalVol = 0;
+      groups = []; groupOf = [];
+      blockBox = {}; homeView = null;
+      selSet = new Set(); primary = -1; curGroup = -1; hoverHi = new Set();
+      btnMulti.style.display = 'none';
+      showSel();
+      tipEl.style.display = 'none';
+    }
+
+    function addHelpers(box){
+      helpers = new THREE.Group();
+      var size = box.getSize(new THREE.Vector3());
+      var center = box.getCenter(new THREE.Vector3());
+      var maxDim = Math.max(size.x, size.y, size.z) || 1;
+      var ground = new THREE.Mesh(
+        new THREE.CircleGeometry(maxDim * 1.5, 72),
+        new THREE.MeshBasicMaterial({ color:0x0d1420 })
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.set(center.x, box.min.y - 0.06, center.z);
+      helpers.add(ground);
+      var grid = new THREE.GridHelper(maxDim * 2.4, 48, 0x1c2736, 0x131c2a);
+      grid.position.set(center.x, box.min.y - 0.03, center.z);
+      helpers.add(grid);
+      scene.add(helpers);
+      scene.fog = new THREE.Fog(0x0a0e14, maxDim * 1.7, maxDim * 4.6);
+    }
+
+    // ---- объёмные подписи «БЛОК N» ----
+    function makeLabelSprite(text){
+      var W = 640, H = 224, depth = 12;
+      var cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      var g = cv.getContext('2d');
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      var font = '700 118px Oswald, "Arial Narrow", Arial, sans-serif';
+      g.font = font;
+      var cx = W / 2 - depth / 2, cy = H / 2 - depth / 2;
+      // «объём»: тёмная экструзия вниз-вправо
+      for(var d = depth; d > 0; d--){
+        g.fillStyle = (d > depth * 0.6) ? '#060a12' : '#132036';
+        g.fillText(text, cx + d, cy + d);
+      }
+      // лицевая грань с градиентом и свечением
+      var grad = g.createLinearGradient(0, cy - 60, 0, cy + 60);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(1, '#9fc3ff');
+      g.shadowColor = 'rgba(63,130,248,.85)';
+      g.shadowBlur = 26;
+      g.fillStyle = grad;
+      g.fillText(text, cx, cy);
+      g.shadowBlur = 0;
+      g.lineWidth = 3;
+      g.strokeStyle = 'rgba(11,17,28,.9)';
+      g.strokeText(text, cx, cy);
+      var tex = new THREE.CanvasTexture(cv);
+      tex.anisotropy = 4;
+      var mat = new THREE.SpriteMaterial({ map:tex, transparent:true, depthTest:true });
+      var sp = new THREE.Sprite(mat);
+      sp.scale.set(1, H / W, 1);
+      return sp;
+    }
+    function buildLabels(){
+      labelsGroup = new THREE.Group();
+      var bs = Object.keys(blockBox);
+      for(var k = 0; k < bs.length; k++){
+        var b = bs[k];
+        var box = blockBox[b];
+        var size = box.getSize(new THREE.Vector3());
+        var c = box.getCenter(new THREE.Vector3());
+        var w = Math.min(26, Math.max(11, Math.max(size.x, size.z) * 0.42));
+        var sp = makeLabelSprite('БЛОК ' + b);
+        sp.scale.multiplyScalar(w);
+        sp.position.set(c.x, box.max.y + w * 0.24 + 2.2, c.z);
+        labelsGroup.add(sp);
+      }
+      labelsGroup.visible = chkLabels.checked;
+      scene.add(labelsGroup);
+    }
+
+    function fitCamera(obj){
+      obj.updateWorldMatrix(true, true);
+      var box = new THREE.Box3().setFromObject(obj);
+      if(box.isEmpty()) return;
+      var size = box.getSize(new THREE.Vector3());
+      var center = box.getCenter(new THREE.Vector3());
+      var maxDim = Math.max(size.x, size.y, size.z) || 1;
+      controls.target.copy(center);
+      var d = maxDim * 1.3;
+      camera.position.copy(center).add(new THREE.Vector3(d, d * 0.85, d));
+      camera.near = maxDim / 1000;
+      camera.far = maxDim * 100;
+      camera.updateProjectionMatrix();
+      controls.update();
+      addHelpers(box);
+      homeView = { p: camera.position.clone(), t: controls.target.clone() };
+    }
+
+    function flyToBlock(b){
+      var box = blockBox[b];
+      if(!box){ setMsg('В модели нет элементов блока ' + b + '.', true); return; }
+      var size = box.getSize(new THREE.Vector3());
+      var c = box.getCenter(new THREE.Vector3());
+      var d = Math.max(size.x, size.y, size.z) * 1.45 + 6;
+      var dirv = camera.position.clone().sub(controls.target);
+      if(dirv.lengthSq() < 1e-6) dirv.set(1, 0.8, 1);
+      dirv.normalize();
+      dirv.y = Math.max(dirv.y, 0.4);
+      dirv.normalize();
+      flyTo(c.clone().add(dirv.multiplyScalar(d)), c);
+    }
+
+    function applyStatus(i){
+      var s = statuses[i];
+      meshes[i].material = (selSet.has(i) || hoverHi.has(i)) ? statusMatSel[s] : statusMat[s];
+    }
+
+
+    // ---- сведения об элементе ----
+    function extractInfo(m){
+      var u = m.userData || {};
+      var name = m.userData.dname || '';
+      var block = (typeof u.block === 'number') ? u.block : null;
+      var storey = u.storey || null;
+      var type = u.type || null;
+      var cycle = u.cycle || null;
+      if(block === null){ var mb = name.match(/Блок\s+(\d+)/); if(mb) block = parseInt(mb[1], 10); }
+      if(!storey){ var ms = name.match(/Подвал|Покрытие|Этаж\s*\d+/); if(ms) storey = ms[0]; }
+      if(!type){ var seg = name.split(' · ')[0]; if(seg && !/^Блок/.test(seg)) type = seg; }
+      if(!cycle){
+        if(storey === 'Подвал' || /Фундамент|Приямок|Плита пола/i.test(name)) cycle = 'нулевой';
+        else cycle = 'выше нуля';
+      }
+      return { block:block, storey:storey || '—', type:type || 'Элемент', cycle:cycle };
+    }
+
+    // ---- легенда ----
+    function updateSummary(){
+      var counts = [0,0,0,0];
+      statuses.forEach(function(s){ counts[s]++; });
+      countEl.textContent = meshes.length;
+      document.getElementById('countVol').textContent = meshes.length ? ' · ' + fmtVol(totalVol) + ' м³ бетона' : '';
+      summaryEl.innerHTML = STATUS.map(function(st){
+        return '<div class="chip"><span class="dot" style="background:' + st.css + '"></span>' + st.label + '<b>' + counts[st.key] + '</b></div>';
+      }).join('');
+      updateStats();
+    }
+
+    // ---- мини-план 3×3 ----
+    var LAYOUT = [[9,8,7],[1,2,6],[3,4,5]];
+    var tiles = {};
+    (function buildBmap(){
+      LAYOUT.forEach(function(row){
+        row.forEach(function(b){
+          var t = document.createElement('div');
+          t.className = 'bt off';
+          t.setAttribute('role','button');
+          t.setAttribute('tabindex','0');
+          t.innerHTML =
+            '<div class="num">' + b + '</div>' +
+            '<div class="br"><div class="brL"><span>0-цикл</span><b class="pz">—</b></div><div class="bar"><i class="bz" style="width:0%"></i></div></div>' +
+            '<div class="br"><div class="brL"><span>выше 0</span><b class="pu">—</b></div><div class="bar"><i class="bu" style="width:0%"></i></div></div>';
+          t.addEventListener('click', function(){ flyToBlock(b); });
+          t.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flyToBlock(b); } });
+          bmapEl.appendChild(t);
+          tiles[b] = { el:t, pz:t.querySelector('.pz'), pu:t.querySelector('.pu'), bz:t.querySelector('.bz'), bu:t.querySelector('.bu') };
+        });
+      });
+    })();
+
+    var RING_C = 2 * Math.PI * 27;
+    function setRing(frac){
+      ringFg.style.strokeDashoffset = (RING_C * (1 - Math.max(0, Math.min(1, frac)))).toFixed(1);
+      ringPct.textContent = Math.round(frac * 100) + '%';
+    }
+
+    function updateStats(){
+      if(!meshes.length){
+        for(var b in tiles){ tiles[b].el.classList.add('off'); tiles[b].pz.textContent = '—'; tiles[b].pu.textContent = '—'; tiles[b].bz.style.width = '0%'; tiles[b].bu.style.width = '0%'; }
+        totLineEl.innerHTML = '';
+        setRing(0);
+        return;
+      }
+      var agg = {}; var tz = [0,0], tu = [0,0]; var noBlock = 0;
+      for(var i = 0; i < meshes.length; i++){
+        var bb = info[i].block;
+        var v = vols[i] || 0;
+        if(bb === null){ noBlock++; continue; }
+        if(!agg[bb]) agg[bb] = { z:[0,0], u:[0,0] };
+        var slot = (info[i].cycle === 'нулевой') ? 'z' : 'u';
+        agg[bb][slot][1] += v;
+        var tot = (slot === 'z') ? tz : tu;
+        tot[1] += v;
+        if(statuses[i] >= metric){ agg[bb][slot][0] += v; tot[0] += v; }
+      }
+      function pctN(a){ return a[1] ? Math.round(100 * a[0] / a[1]) : null; }
+      for(var b2 = 1; b2 <= 9; b2++){
+        var t = tiles[b2], a = agg[b2];
+        if(!a){ t.el.classList.add('off'); continue; }
+        t.el.classList.remove('off');
+        var pz = pctN(a.z), pu = pctN(a.u);
+        t.pz.textContent = (pz === null) ? '—' : pz + '%';
+        t.pu.textContent = (pu === null) ? '—' : pu + '%';
+        t.bz.style.width = (pz || 0) + '%';
+        t.bu.style.width = (pu || 0) + '%';
+        t.bz.classList.toggle('full', pz === 100);
+        t.bu.classList.toggle('full', pu === 100);
+        t.el.title = 'Блок ' + b2 + ' — подлететь';
+      }
+      var pz2 = pctN(tz), pu2 = pctN(tu);
+      totLineEl.innerHTML = 'Вся школа: нулевой цикл <b>' + (pz2 === null ? '—' : pz2 + '%') + '</b> <span style="color:var(--mut2)">(' + fmtVol(tz[0]) + ' / ' + fmtVol(tz[1]) + ' м³)</span> · выше нуля <b>' + (pu2 === null ? '—' : pu2 + '%') + '</b> <span style="color:var(--mut2)">(' + fmtVol(tu[0]) + ' / ' + fmtVol(tu[1]) + ' м³)</span>' + (noBlock ? ' · вне блоков: ' + noBlock : '');
+      var all = [tz[0] + tu[0], tz[1] + tu[1]];
+      setRing(all[1] ? all[0] / all[1] : 0);
+    }
+
+    // ---- панель выбора: одиночный / мульти / группа ----
+    (function buildStatusButtons(){
+      STATUS.forEach(function(st){
+        var b = document.createElement('button');
+        b.innerHTML = '<span class="dot" style="background:' + st.css + '"></span>' + st.label;
+        b.style.setProperty('--c', st.css);
+        b.onclick = function(){
+          if(curGroup >= 0) bulkSet(groups[curGroup].members.slice(), st.key, 'группа «' + groups[curGroup].name + '»');
+          else if(selSet.size > 1) bulkSet(Array.from(selSet), st.key, 'выборка (' + selSet.size + ' эл.)');
+          else if(primary >= 0) trySet(primary, st.key);
+        };
+        b.dataset.s = st.key;
+        dBtnsEl.appendChild(b);
+      });
+    })();
+
+    function selMode3(){ // 'none'|'single'|'multi'|'group'
+      if(curGroup >= 0) return 'group';
+      if(selSet.size === 0) return 'none';
+      return selSet.size === 1 ? 'single' : 'multi';
+    }
+
+    function fieldsTarget(){
+      if(curGroup >= 0) return groups[curGroup];
+      if(primary >= 0 && selSet.size === 1) return meta[primary];
+      return null;
+    }
+
+    function showSel(){
+      var mode = selMode3();
+      if(mode === 'none'){
+        dBody.style.display = 'none';
+        dEmpty.style.display = '';
+        return;
+      }
+      dEmpty.style.display = 'none';
+      dBody.style.display = '';
+      dGroupTag.style.display = 'none';
+      dGroupBar.style.display = 'none';
+      dMultiBar.style.display = 'none';
+      dGroupOps.style.display = 'none';
+      dFields.style.display = 'none';
+      dLast.textContent = '';
+
+      var btns = dBtnsEl.children, s = -1;
+
+      if(mode === 'single'){
+        var inf = info[primary];
+        dNameEl.textContent = meshes[primary].userData.dname;
+        var parts = [];
+        if(inf.storey && inf.storey !== '—') parts.push(inf.storey);
+        if(inf.block !== null) parts.push('Блок ' + inf.block);
+        parts.push(inf.cycle === 'нулевой' ? 'нулевой цикл' : 'выше нуля');
+        parts.push(fmtVol(vols[primary]) + ' м³');
+        dWhereEl.textContent = parts.join(' · ');
+        dFields.style.display = '';
+        s = statuses[primary];
+        var m = meta[primary];
+        fBd.value = m.bd || ''; fActs.value = m.acts || ''; fKn.value = m.kn || ''; fKd.value = m.kd || '';
+        var le = lastEditOf(meshes[primary].userData.dname);
+        dLast.textContent = le ? ('Последнее изменение: ' + le.u + ', ' + fmtTs(le.t) + ' — ' + le.a) : '';
+      }
+      else if(mode === 'multi'){
+        var mv = 0; selSet.forEach(function(i){ mv += vols[i] || 0; });
+        dNameEl.textContent = 'Выбрано: ' + selSet.size + ' эл. · ' + fmtVol(mv) + ' м³';
+        var names = [];
+        selSet.forEach(function(i){ if(names.length < 3) names.push(meshes[i].userData.dname); });
+        dWhereEl.textContent = names.join(' · ') + (selSet.size > 3 ? ' · …' : '');
+        dMultiBar.style.display = '';
+        var hasGrouped = false;
+        selSet.forEach(function(i){ if(groupOf[i] >= 0) hasGrouped = true; });
+        document.getElementById('btnMakeGroup').disabled = hasGrouped;
+        document.getElementById('btnMakeGroup').textContent = hasGrouped ? 'В выборке есть элементы из групп' : 'Объединить в группу (' + selSet.size + ')';
+        var st0 = statuses[primary], same = true;
+        selSet.forEach(function(i){ if(statuses[i] !== st0) same = false; });
+        s = same ? st0 : -1;
+      }
+      else { // group
+        var G = groups[curGroup];
+        dGroupTag.style.display = '';
+        var gv = 0; G.members.forEach(function(i){ gv += vols[i] || 0; });
+        dGroupTag.textContent = 'Группа · ' + G.members.length + ' эл. · ' + fmtVol(gv) + ' м³';
+        dNameEl.textContent = G.name;
+        var names2 = [];
+        for(var k = 0; k < Math.min(3, G.members.length); k++) names2.push(meshes[G.members[k]].userData.dname);
+        dWhereEl.textContent = names2.join(' · ') + (G.members.length > 3 ? ' · …' : '');
+        dGroupBar.style.display = '';
+        dGroupOps.style.display = '';
+        dFields.style.display = '';
+        gNameEl.value = G.name;
+        fBd.value = G.bd || ''; fActs.value = G.acts || ''; fKn.value = G.kn || ''; fKd.value = G.kd || '';
+        var st1 = statuses[G.members[0]], same2 = true;
+        G.members.forEach(function(i){ if(statuses[i] !== st1) same2 = false; });
+        s = same2 ? st1 : -1;
+        var le2 = lastEditOf('«' + G.name + '»');
+        dLast.textContent = le2 ? ('Последнее изменение: ' + le2.u + ', ' + fmtTs(le2.t) + ' — ' + le2.a) : '';
+      }
+      for(var k2 = 0; k2 < btns.length; k2++){
+        btns[k2].classList.toggle('on', +btns[k2].dataset.s === s);
+      }
+      renderAtts();
+    }
+
+    function setSelection(newSet, newPrimary, gid){
+      var old = selSet;
+      selSet = newSet;
+      primary = newPrimary;
+      curGroup = (gid === undefined) ? -1 : gid;
+      old.forEach(function(i){ if(!selSet.has(i) && meshes[i]) applyStatus(i); });
+      selSet.forEach(function(i){ if(meshes[i]) applyStatus(i); });
+      showSel();
+    }
+
+    // поля метаданных
+    var saveTimer = null;
+    function scheduleSave(){
+      if(saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveToStore, 600);
+    }
+    var FIELD_LABEL = { bd:'дата постройки', acts:'акты АОСР', kn:'КС-2 №', kd:'КС-2 дата' };
+    function bindField(el, key){
+      el.addEventListener('input', function(){
+        var t = fieldsTarget();
+        if(!t) return;
+        if(!canEdit()){ showSel(); ensureEdit(); return; }
+        t[key] = el.value;
+        scheduleSave();
+      });
+      el.addEventListener('change', function(){
+        var t = fieldsTarget();
+        if(!t || !canEdit()) return;
+        var target = (curGroup >= 0) ? ('группа «' + groups[curGroup].name + '»') : (primary >= 0 ? meshes[primary].userData.dname : '');
+        addLog(FIELD_LABEL[key], target, el.value ? el.value : 'очищено');
+        saveToStore();
+      });
+    }
+    bindField(fBd, 'bd'); bindField(fActs, 'acts'); bindField(fKn, 'kn'); bindField(fKd, 'kd');
+    gNameEl.addEventListener('input', function(){
+      if(curGroup < 0) return;
+      if(!canEdit()){ showSel(); ensureEdit(); return; }
+      groups[curGroup].name = gNameEl.value || ('Группа ' + (curGroup + 1));
+      dNameEl.textContent = groups[curGroup].name;
+      scheduleSave();
+    });
+
+    // ---- вложения: локальное хранилище (IndexedDB) ----
+    var idbP = null;
+    function idb(){
+      if(idbP) return idbP;
+      idbP = new Promise(function(res, rej){
+        if(!window.indexedDB){ rej(new Error('хранилище недоступно')); return; }
+        var rq = indexedDB.open('shkola-att', 1);
+        rq.onupgradeneeded = function(){ rq.result.createObjectStore('files'); };
+        rq.onsuccess = function(){ res(rq.result); };
+        rq.onerror = function(){ rej(rq.error); };
+      });
+      return idbP;
+    }
+    function idbPut(id, blob){ return idb().then(function(db){ return new Promise(function(res, rej){ var tx = db.transaction('files','readwrite'); tx.objectStore('files').put(blob, id); tx.oncomplete = function(){ res(); }; tx.onerror = function(){ rej(tx.error); }; }); }); }
+    function idbGet(id){ return idb().then(function(db){ return new Promise(function(res, rej){ var rq = db.transaction('files').objectStore('files').get(id); rq.onsuccess = function(){ res(rq.result || null); }; rq.onerror = function(){ rej(rq.error); }; }); }); }
+    function idbDel(id){ return idb().then(function(db){ return new Promise(function(res){ var tx = db.transaction('files','readwrite'); tx.objectStore('files').delete(id); tx.oncomplete = function(){ res(); }; tx.onerror = function(){ res(); }; }); }).catch(function(){}); }
+
+    var urlCache = {};
+    var CAT_LABEL = { photo:'фото/видео', exec:'исполнительная', ks2:'КС-2' };
+    function attsOf(t){ if(!t.att) t.att = []; return t.att; }
+    function attTargetName(){
+      if(curGroup >= 0) return 'группа «' + groups[curGroup].name + '»';
+      if(primary >= 0 && meshes[primary]) return meshes[primary].userData.dname;
+      return '';
+    }
+    function attUrl(a){
+      if(urlCache[a.id]) return Promise.resolve(urlCache[a.id]);
+      return idbGet(a.id).then(function(b){
+        if(b){ var u = URL.createObjectURL(b); urlCache[a.id] = u; return u; }
+        return ydFetchAtt(a).then(function(b2){
+          if(!b2) return null;
+          idbPut(a.id, b2);
+          var u2 = URL.createObjectURL(b2); urlCache[a.id] = u2; return u2;
+        });
+      }).catch(function(){ return null; });
+    }
+    function renderAtts(){
+      var lists = { photo:document.getElementById('attListPhoto'), exec:document.getElementById('attListExec'), ks2:document.getElementById('attListKs2') };
+      for(var c in lists) lists[c].innerHTML = '';
+      var t = fieldsTarget();
+      if(!t) return;
+      attsOf(t).forEach(function(a){
+        var box = lists[a.cat]; if(!box) return;
+        var isImg = /^image\//.test(a.mt || '');
+        var it = document.createElement('div'); it.className = 'attItem';
+        var th = document.createElement(isImg ? 'img' : 'div'); th.className = 'attTh';
+        if(!isImg) th.textContent = /^video\//.test(a.mt || '') ? '🎬' : '📄';
+        it.appendChild(th);
+        var nm = document.createElement('div'); nm.className = 'attNm';
+        nm.innerHTML = esc(a.n) + '<span>' + fmtTs(a.ts) + ' · ' + esc(a.u || '') + '</span>';
+        it.appendChild(nm);
+        var op = document.createElement('button'); op.className = 'attBtn'; op.type = 'button'; op.textContent = 'Открыть';
+        op.onclick = function(){ openAtt(a); };
+        it.appendChild(op);
+        var del = document.createElement('button'); del.className = 'attBtn del'; del.type = 'button'; del.textContent = '✕';
+        del.onclick = function(){ delAtt(a); };
+        it.appendChild(del);
+        box.appendChild(it);
+        if(isImg) attUrl(a).then(function(u){ if(u) th.src = u; });
+      });
+    }
+    function openAtt(a){
+      attUrl(a).then(function(u){
+        if(!u){ setMsg('Файл вложения не найден: он на устройстве загрузившего. Включите Яндекс.Диск (ИНСТРУКЦИЯ.txt, вариант Б) — файлы станут общими, — или передайте «файл прогресса с вложениями».', true); return; }
+        window.open(u, '_blank');
+      });
+    }
+    function delAtt(a){
+      if(!ensureEdit()) return;
+      var t = fieldsTarget(); if(!t) return;
+      if(!confirm('Удалить вложение «' + a.n + '»?')) return;
+      t.att = attsOf(t).filter(function(x){ return x.id !== a.id; });
+      idbDel(a.id);
+      ydDeleteAtt(a);
+      addLog('удалено вложение (' + CAT_LABEL[a.cat] + ')', attTargetName(), a.n);
+      renderAtts(); saveToStore();
+    }
+    function handleAttFiles(files, cat){
+      if(!ensureEdit()) return;
+      var t = fieldsTarget();
+      if(!t){ setMsg('Сначала выберите элемент или группу.', true); return; }
+      Array.prototype.slice.call(files).forEach(function(f){
+        var id = 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        var rec = { id:id, cat:cat, n:f.name, mt:f.type || '', sz:f.size || 0, ts:Date.now(), u:currentUser() || 'без имени' };
+        idbPut(id, f).then(function(){
+          attsOf(t).push(rec);
+          addLog('вложение (' + CAT_LABEL[cat] + ')', attTargetName(), f.name);
+          renderAtts(); saveToStore();
+          setMsg('Вложение сохранено: ' + f.name);
+          ydUploadAtt(rec, f).then(function(ok){
+            if(ok) setMsg('Вложение загружено на Яндекс.Диск и доступно всей команде: ' + f.name);
+          });
+          if(cat !== 'photo') autoRecognize(f, cat, t);
+        }).catch(function(e){
+          setMsg('Не удалось сохранить вложение: ' + (e && e.message ? e.message : e), true);
+        });
+      });
+    }
+    var attInputs = { photo:document.getElementById('attInPhoto'), exec:document.getElementById('attInExec'), ks2:document.getElementById('attInKs2') };
+    Array.prototype.forEach.call(document.querySelectorAll('.attAdd'), function(b){
+      b.onclick = function(){ attInputs[b.getAttribute('data-cat')].click(); };
+    });
+    Object.keys(attInputs).forEach(function(cat){
+      attInputs[cat].onchange = function(e){ if(e.target.files.length) handleAttFiles(e.target.files, cat); e.target.value = ''; };
+    });
+
+    // ---- автораспознавание № и дат в сканах (Tesseract, лениво) ----
+    function loadScript(src){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function(){ rej(new Error('не удалось загрузить библиотеку')); }; document.head.appendChild(s); }); }
+    var ocrWorkerP = null;
+    function ensureOCR(){
+      if(ocrWorkerP) return ocrWorkerP;
+      setMsg('Загружаю модуль распознавания (первый раз ~15 МБ)…');
+      ocrWorkerP = (typeof Tesseract === 'undefined'
+        ? loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@2.1.5/dist/tesseract.min.js')
+        : Promise.resolve()
+      ).then(function(){
+        var w = Tesseract.createWorker({
+          workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@2.1.5/dist/worker.min.js',
+          corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@2.2.0/tesseract-core.wasm.js',
+          langPath:'https://tessdata.projectnaptha.com/4.0.0',
+          logger:function(m){ if(m.status === 'recognizing text') setMsg('Распознаю скан: ' + Math.round(m.progress * 100) + '%…'); }
+        });
+        return w.load().then(function(){ return w.loadLanguage('rus'); }).then(function(){ return w.initialize('rus'); }).then(function(){ return w; });
+      });
+      ocrWorkerP.catch(function(){ ocrWorkerP = null; });
+      return ocrWorkerP;
+    }
+    var pdfjsP = null;
+    function ensurePdf(){
+      if(pdfjsP) return pdfjsP;
+      pdfjsP = (window.pdfjsLib
+        ? Promise.resolve()
+        : loadScript('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/pdf.min.js')
+      ).then(function(){
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/pdf.worker.min.js';
+        return window.pdfjsLib;
+      });
+      pdfjsP.catch(function(){ pdfjsP = null; });
+      return pdfjsP;
+    }
+    function pdfToCanvas(file){
+      return ensurePdf().then(function(lib){
+        return file.arrayBuffer().then(function(buf){ return lib.getDocument({ data:buf }).promise; });
+      }).then(function(doc){ return doc.getPage(1); }).then(function(page){
+        var vp = page.getViewport({ scale:2.2 });
+        var cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+        return page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise.then(function(){ return cv; });
+      });
+    }
+    var MONTHS = { 'январ':1,'феврал':2,'март':3,'апрел':4,'мая':5,'май':5,'июн':6,'июл':7,'август':8,'сентябр':9,'октябр':10,'ноябр':11,'декабр':12 };
+    function pad2(n){ return (n < 10 ? '0' : '') + n; }
+    function findDates(t){
+      var out = [], m;
+      var re1 = /(\d{1,2})[.\/](\d{1,2})[.\/](\d{2,4})/g;
+      while((m = re1.exec(t))){
+        var y = +m[3]; if(y < 100) y += 2000;
+        if(y > 2015 && y < 2040 && +m[2] >= 1 && +m[2] <= 12 && +m[1] >= 1 && +m[1] <= 31)
+          out.push({ i:m.index, v: y + '-' + pad2(+m[2]) + '-' + pad2(+m[1]) });
+      }
+      var re2 = /[«"]?\s*(\d{1,2})\s*[»"]?\s+(январ[а-я]*|феврал[а-я]*|март[а-я]*|апрел[а-я]*|ма[яй]|июн[а-я]*|июл[а-я]*|август[а-я]*|сентябр[а-я]*|октябр[а-я]*|ноябр[а-я]*|декабр[а-я]*)\s+(\d{4})/gi;
+      while((m = re2.exec(t))){
+        var mm = 0, low = m[2].toLowerCase();
+        for(var k in MONTHS){ if(low.indexOf(k) === 0){ mm = MONTHS[k]; break; } }
+        if(mm) out.push({ i:m.index, v: m[3] + '-' + pad2(mm) + '-' + pad2(+m[1]) });
+      }
+      out.sort(function(a, b){ return a.i - b.i; });
+      return out;
+    }
+    function findNums(t){
+      var out = [], re = /№\s*([0-9][0-9A-Za-zА-Яа-я\-\/\.]{0,14})/g, m;
+      while((m = re.exec(t))) out.push({ i:m.index, v:m[1].replace(/[.,;:]+$/, '') });
+      return out;
+    }
+    function nearestHit(arr, pos){
+      var best = null, bd = 1e18;
+      arr.forEach(function(x){ var d = Math.abs(x.i - pos); if(d < bd){ bd = d; best = x; } });
+      return best;
+    }
+    function extractDoc(text, kind){
+      var t = text.replace(/\s+/g, ' ');
+      var nums = findNums(t), dates = findDates(t);
+      var anchor = (kind === 'ks2') ? /КС\s*[-–—]?\s*2|приемк[а-я]+\s+выполненных/i : /освидетельствован|скрыт[а-я]+\s+работ|АОСР|\bакт\b/i;
+      var am = anchor.exec(t);
+      var pos = am ? am.index : 0;
+      var num = nums.length ? nearestHit(nums, pos) : null;
+      var date = null;
+      if(num){
+        // в актах дата идёт после номера: «№ 12 от 15.05.2026» — берём первую дату после №
+        for(var q = 0; q < dates.length; q++){
+          if(dates[q].i > num.i && dates[q].i - num.i < 160){ date = dates[q]; break; }
+        }
+      }
+      if(!date && dates.length) date = nearestHit(dates, pos + 40);
+      return { num: num ? num.v : '', date: date ? date.v : '' };
+    }
+    function autoRecognize(file, cat, target){
+      var isImg = /^image\//.test(file.type || '');
+      var isPdf = /pdf/i.test(file.type || '') || /\.pdf$/i.test(file.name || '');
+      if(!isImg && !isPdf) return;
+      var srcP = isPdf ? pdfToCanvas(file) : Promise.resolve(file);
+      Promise.all([ensureOCR(), srcP]).then(function(r){
+        return r[0].recognize(r[1]);
+      }).then(function(res){
+        var text = (res && res.data && res.data.text) || '';
+        var got = extractDoc(text, cat === 'ks2' ? 'ks2' : 'aosr');
+        if(!got.num && !got.date){ setMsg('Скан сохранён, но № и дату распознать не удалось — проверьте качество скана или введите вручную.', true); return; }
+        applyRecognized(got, cat, target);
+      }).catch(function(e){
+        setMsg('Скан сохранён. Автораспознавание сейчас недоступно (' + (e && e.message ? e.message : 'нет сети') + ') — введите № и дату вручную.', true);
+      });
+    }
+    function applyRecognized(got, cat, target){
+      var t = target || fieldsTarget();
+      if(!t) return;
+      var human = (got.num ? '№' + got.num : '') + (got.date ? (got.num ? ' от ' : 'от ') + fmtDate(got.date) : '');
+      if(cat === 'ks2'){
+        if(got.num && !t.kn) t.kn = got.num;
+        if(got.date && !t.kd) t.kd = got.date;
+      } else {
+        if((t.acts || '').indexOf(human) === -1) t.acts = (t.acts ? t.acts + '; ' : '') + 'АОСР ' + human;
+      }
+      addLog('распознано из скана (' + CAT_LABEL[cat] + ')', attTargetName(), human);
+      if(fieldsTarget() === t) showSel();
+      saveToStore();
+      setMsg('Распознано и внесено: ' + human + '. Проверьте поля.');
+    }
+
+    // ---- группы ----
+    function makeGroup(){
+      if(!ensureEdit()) return;
+      if(selSet.size < 2){ setMsg('Выделите минимум два элемента (Ctrl+клик или «Мультивыбор»).', true); return; }
+      var bad = false;
+      selSet.forEach(function(i){ if(groupOf[i] >= 0) bad = true; });
+      if(bad){ setMsg('Некоторые выбранные элементы уже состоят в группах. Сначала расформируйте их группы.', true); return; }
+      var members = Array.from(selSet);
+      var G = { name:'Группа ' + (groups.length + 1), members:members, bd:'', acts:'', kn:'', kd:'', att:[] };
+      groups.push(G);
+      var gid = groups.length - 1;
+      members.forEach(function(i){ groupOf[i] = gid; });
+      addLog('создана группа', '«' + G.name + '»', members.length + ' эл.');
+      setSelection(new Set(members), members[0], gid);
+      setMsg('Группа создана: ' + members.length + ' элементов. Дайте ей имя и заполните дату заливки, акты, КС-2 — они применятся ко всем элементам группы.');
+      saveToStore();
+    }
+    function disbandGroup(){
+      if(!ensureEdit()) return;
+      if(curGroup < 0) return;
+      var G = groups[curGroup];
+      if(!confirm('Расформировать группу «' + G.name + '»? Данные группы (дата, акты, КС-2) будут удалены, статусы элементов останутся.')) return;
+      G.members.forEach(function(i){ groupOf[i] = -1; });
+      addLog('группа расформирована', '«' + G.name + '»', G.members.length + ' эл.');
+      groups.splice(curGroup, 1);
+      groupOf = groupOf.map(function(g){ return (g > curGroup) ? g - 1 : g; });
+      setSelection(new Set(), -1);
+      saveToStore();
+    }
+    document.getElementById('btnMakeGroup').onclick = makeGroup;
+    document.getElementById('btnDisband').onclick = disbandGroup;
+    document.getElementById('btnClearSel').onclick = function(){ setSelection(new Set(), -1); };
+
+    // ---- тултип ----
+    function fmtVol(v){
+      if(!(v > 0)) return '0';
+      if(v >= 100) return Math.round(v).toLocaleString('ru-RU');
+      return (Math.round(v * 10) / 10).toLocaleString('ru-RU');
+    }
+    function fmtDate(d){
+      if(!d) return '';
+      var p = d.split('-');
+      return (p.length === 3) ? (p[2] + '.' + p[1] + '.' + p[0]) : d;
+    }
+    function tipHtml(i){
+      var st = STATUS[statuses[i]];
+      var inf = info[i];
+      var gid = groupOf[i];
+      var src = (gid >= 0) ? groups[gid] : meta[i];
+      var h = '<div class="tName">' + esc(meshes[i].userData.dname) + '</div>';
+      h += '<div class="tSt"><span class="dot" style="background:' + st.css + '"></span>' + st.label + '</div>';
+      if(gid >= 0) h += '<div class="tG">⛓ ' + esc(groups[gid].name) + ' · ' + groups[gid].members.length + ' эл.</div>';
+      var at = src.att || [];
+      tipAtts = at;
+      if(at.length){
+        var ca = { photo:0, exec:0, ks2:0 };
+        at.forEach(function(x){ if(ca[x.cat] !== undefined) ca[x.cat]++; });
+        h += '<div class="tLine">Вложения: 📷 ' + ca.photo + ' · 📄 ' + ca.exec + ' · 🧾 ' + ca.ks2 + '</div>';
+        h += '<div class="tipThumbs">';
+        var shown = 0;
+        for(var q = 0; q < at.length && shown < 6; q++){
+          var A = at[q];
+          if(/^image\//.test(A.mt || '')){
+            h += '<img class="tipTh" data-att="' + A.id + '" data-img="1" title="' + esc(A.n).replace(/"/g,'&quot;') + '">';
+          } else {
+            h += '<div class="tipTh" data-att="' + A.id + '" title="' + esc(A.n).replace(/"/g,'&quot;') + '">' + (/^video\//.test(A.mt || '') ? '🎬' : (A.cat === 'ks2' ? '🧾' : '📄')) + '</div>';
+          }
+          shown++;
+        }
+        if(at.length > shown) h += '<div class="tipTh more">+' + (at.length - shown) + '</div>';
+        h += '</div><div class="tLine" style="opacity:.7">нажмите миниатюру, чтобы открыть</div>';
+      }
+      h += '<div class="tLine">Объём: ' + fmtVol(vols[i]) + ' м³</div>';
+      if(src.bd) h += '<div class="tLine">Построено: ' + fmtDate(src.bd) + '</div>';
+      if(src.acts) h += '<div class="tLine">Акты: ' + esc(src.acts).slice(0, 90) + '</div>';
+      if(src.kn || src.kd) h += '<div class="tLine">КС-2 ' + (src.kn ? '№' + esc(src.kn) : '') + (src.kd ? ' от ' + fmtDate(src.kd) : '') + '</div>';
+      h += '<div class="tLine" style="opacity:.7">' + (inf.cycle === 'нулевой' ? 'Нулевой цикл' : 'Выше нуля') + '</div>';
+      return h;
+    }
+    function setHoverHi(newSet){
+      var old = hoverHi;
+      hoverHi = newSet;
+      old.forEach(function(i){ if(!hoverHi.has(i) && meshes[i]) applyStatus(i); });
+      hoverHi.forEach(function(i){ if(meshes[i]) applyStatus(i); });
+    }
+    var tipAtts = [];
+    function renderTip(i){
+      tipEl.innerHTML = tipHtml(i);
+      Array.prototype.forEach.call(tipEl.querySelectorAll('img.tipTh[data-att]'), function(im){
+        var id = im.getAttribute('data-att'), rec = { id:id };
+        for(var q2 = 0; q2 < tipAtts.length; q2++){ if(tipAtts[q2].id === id){ rec = tipAtts[q2]; break; } }
+        attUrl(rec).then(function(u){ if(u) im.src = u; });
+      });
+    }
+    tipEl.addEventListener('click', function(e){
+      var el = e.target.closest ? e.target.closest('[data-att]') : null;
+      if(!el) return;
+      var id = el.getAttribute('data-att');
+      for(var q = 0; q < tipAtts.length; q++){
+        if(tipAtts[q].id === id){ openAtt(tipAtts[q]); break; }
+      }
+      e.stopPropagation();
+    });
+    tipEl.addEventListener('pointerleave', function(){
+      tipEl.style.display = 'none'; lastHover = -1; setHoverHi(new Set());
+    });
+    var lastHover = -1, hoverBusy = false;
+    renderer.domElement.addEventListener('pointermove', function(e){
+      if(e.pointerType && e.pointerType !== 'mouse') return;
+      if(!meshes.length || hoverBusy) return;
+      hoverBusy = true;
+      setTimeout(function(){ hoverBusy = false; }, 70);
+      var rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      var hits = raycaster.intersectObjects(meshes, false);
+      if(hits.length){
+        var i = hits[0].object.userData.idx;
+        if(i !== lastHover){
+          renderTip(i);
+          lastHover = i;
+          var gid = groupOf[i];
+          setHoverHi(gid >= 0 ? new Set(groups[gid].members) : new Set());
+        }
+        var vrect = viewer.getBoundingClientRect();
+        var vx = e.clientX - vrect.left, vy = e.clientY - vrect.top;
+        tipEl.style.display = 'block';
+        var tw = tipEl.offsetWidth, vw = viewer.clientWidth;
+        tipEl.style.left = Math.min(vx + 14, vw - tw - 8) + 'px';
+        tipEl.style.top = (vy + 16) + 'px';
+        renderer.domElement.style.cursor = 'pointer';
+      } else {
+        tipEl.style.display = 'none';
+        lastHover = -1;
+        setHoverHi(new Set());
+        renderer.domElement.style.cursor = 'default';
+      }
+    });
+    renderer.domElement.addEventListener('pointerleave', function(e){
+      if(e.relatedTarget && tipEl.contains(e.relatedTarget)) return; // ушли в подсказку — оставляем её
+      tipEl.style.display = 'none'; lastHover = -1; setHoverHi(new Set());
+    });
+
+    // ---- хранилище ----
+    function storeKey(){ return 'shkola-status:' + signature; }
+    function groupsToNames(){
+      return groups.map(function(G){
+        return { name:G.name, members:G.members.map(function(i){ return meshes[i].userData.dname; }),
+                 bd:G.bd, acts:G.acts, kn:G.kn, kd:G.kd, att:G.att || [] };
+      });
+    }
+    function groupsFromNames(arr){
+      groups = []; groupOf = meshes.map(function(){ return -1; });
+      if(!Array.isArray(arr)) return;
+      var nameIdx = {};
+      meshes.forEach(function(m, i){ nameIdx[m.userData.dname] = i; });
+      arr.forEach(function(g){
+        if(!g || !Array.isArray(g.members)) return;
+        var mem = g.members.map(function(n){ return nameIdx[n]; }).filter(function(v){ return v !== undefined && groupOf[v] === -1; });
+        if(mem.length < 2) return;
+        var G = { name:g.name || ('Группа ' + (groups.length + 1)), members:mem,
+                  bd:g.bd || '', acts:g.acts || '', kn:g.kn || '', kd:g.kd || '',
+                  att:Array.isArray(g.att) ? g.att : [] };
+        groups.push(G);
+        mem.forEach(function(i){ groupOf[i] = groups.length - 1; });
+      });
+    }
+    function applyPayload(data){
+      var st = Array.isArray(data) ? data : (data.statuses || data.s);
+      if(!Array.isArray(st) || st.length !== meshes.length) return false;
+      statuses = st.slice();
+      var mm = data.meta || data.m;
+      meta = (Array.isArray(mm) && mm.length === meshes.length)
+        ? mm.map(function(x){ return { bd:(x&&x.bd)||'', acts:(x&&x.acts)||'', kn:(x&&x.kn)||'', kd:(x&&x.kd)||'', att:(x&&Array.isArray(x.att))?x.att:[] }; })
+        : meshes.map(function(){ return blankMeta(); });
+      groupsFromNames(data.groups || data.g);
+      if(Array.isArray(data.log)) logArr = data.log.slice(0, 1500);
+      if(data.access || data.acc){
+        var a = data.access || data.acc;
+        access = { restrict:!!a.restrict, editors:Array.isArray(a.editors) ? a.editors.slice() : [], pin:a.pin || '' };
+      }
+      return true;
+    }
+    function loadFromStore(){
+      try {
+        var raw = localStorage.getItem(storeKey());
+        if(!raw) return;
+        applyPayload(JSON.parse(raw));
+      } catch(e){}
+    }
+    function saveToStore(){
+      try {
+        localStorage.setItem(storeKey(), JSON.stringify({
+          v:3, s:statuses, m:meta, g:groupsToNames(), log:logArr, acc:access
+        }));
+      } catch(e){}
+      cloudPush();
+    }
+
+    function onModelReady(root, name, isDemo){
+      clearModel();
+      modelRoot = root;
+      scene.add(root);
+
+      meshes = [];
+      root.traverse(function(o){ if(o.isMesh) meshes.push(o); });
+      meshes.forEach(function(m, idx){
+        m.userData.idx = idx;
+        m.userData.dname = m.name || ('Элемент ' + (idx + 1));
+      });
+      statuses = new Array(meshes.length).fill(0);
+      meta = meshes.map(function(){ return blankMeta(); });
+      info = meshes.map(function(m){ return extractInfo(m); });
+      groupOf = meshes.map(function(){ return -1; });
+      groups = [];
+
+      scene.updateMatrixWorld(true);
+      var boxes = meshes.map(function(m){ return new THREE.Box3().setFromObject(m); });
+      vols = meshes.map(function(m, i){
+        var v = (m.userData && typeof m.userData.vol === 'number') ? m.userData.vol : 0;
+        if(!(v > 0)){
+          var s = boxes[i].getSize(new THREE.Vector3());
+          v = s.x * s.y * s.z; // запасной вариант (демо): объём по габариту
+        }
+        return v;
+      });
+      totalVol = 0;
+      for(var vi = 0; vi < vols.length; vi++) totalVol += vols[vi];
+      blockBox = {};
+      meshes.forEach(function(m, i){
+        var b = info[i].block;
+        if(b === null) return;
+        if(!blockBox[b]) blockBox[b] = boxes[i].clone();
+        else blockBox[b].union(boxes[i]);
+      });
+
+      signature = name + '|' + meshes.length;
+      loadFromStore();
+      cloudAttach();
+      meshes.forEach(function(_, i){ applyStatus(i); });
+
+      fitCamera(root);
+      buildLabels();
+      if(document.fonts && document.fonts.load){
+        document.fonts.load('700 118px Oswald').then(function(){
+          if(modelRoot && labelsGroup){ scene.remove(labelsGroup); buildLabels(); }
+        }).catch(function(){});
+      }
+      updateSummary();
+      renderLog();
+      updateRole();
+      hintEl.style.display = 'none';
+      btnMulti.style.display = 'flex';
+      renderer.domElement.style.cursor = meshes.length ? 'pointer' : 'default';
+
+      if(meshes.length === 0){
+        setMsg('Модель загружена, но в ней нет отдельных элементов.', true);
+      } else {
+        setMsg('Загружено: ' + name + ' — ' + meshes.length + ' элементов.');
+      }
+    }
+
+    // ---- логика статусов ----
+    function trySet(i, target){
+      if(!ensureEdit()) return;
+      var cur = statuses[i];
+      if(target === cur){ showSel(); return; }
+      statuses[i] = target;
+      applyStatus(i);
+      setMsg('');
+      addLog('статус: ' + STATUS[target].label, meshes[i].userData.dname, cur + '→' + target);
+      saveToStore(); updateSummary();
+      showSel();
+    }
+    function tryAdvance(i){ trySet(i, (statuses[i] + 1) % 4); }
+
+    function bulkSet(idxArr, target, label){
+      if(!ensureEdit()) return;
+      var changed = 0;
+      for(var k = 0; k < idxArr.length; k++){
+        var i = idxArr[k];
+        if(statuses[i] === target) continue;
+        statuses[i] = target;
+        applyStatus(i);
+        changed++;
+      }
+      addLog('статус: ' + STATUS[target].label, label, changed + ' эл.');
+      saveToStore(); updateSummary(); showSel();
+      setMsg('Статус «' + STATUS[target].label + '» применён к ' + changed + ' элементам.');
+    }
+
+    // ---- клик/тап ----
+    var downXY = null;
+    renderer.domElement.addEventListener('pointerdown', function(e){ downXY = { x:e.clientX, y:e.clientY }; tipEl.style.display = 'none'; });
+    renderer.domElement.addEventListener('click', function(ev){
+      if(downXY){
+        var moved = Math.hypot(ev.clientX - downXY.x, ev.clientY - downXY.y);
+        if(moved > 8) return;
+      }
+      if(!meshes.length) return;
+      var rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      var hits = raycaster.intersectObjects(meshes, false);
+      var multi = selMode || ev.ctrlKey || ev.metaKey || ev.shiftKey;
+      if(!hits.length){
+        if(!multi) setSelection(new Set(), -1);
+        return;
+      }
+      var i = hits[0].object.userData.idx;
+      var gid = groupOf[i];
+
+      if(multi){
+        var ns = new Set(selSet);
+        if(curGroup >= 0){ ns = new Set(); } // из режима группы начинаем новую выборку
+        if(ns.has(i)) ns.delete(i); else ns.add(i);
+        setSelection(ns, i, -1);
+        return;
+      }
+      if(gid >= 0){
+        setSelection(new Set(groups[gid].members), i, gid);
+        if(quick) bulkSet(groups[gid].members.slice(), (statuses[i] + 1) % 4, 'группа «' + groups[gid].name + '»');
+        if(lastHover === i){ renderTip(i); tipEl.style.display = 'block'; }
+        return;
+      }
+      setSelection(new Set([i]), i, -1);
+      if(quick) tryAdvance(i);
+      if(lastHover === i){ renderTip(i); tipEl.style.display = 'block'; }
+    });
+
+    // ---- ДЕМО ----
+    var FH = 3.5, COL = 0.45, SLAB = 0.30, SP = 6.0;
+    function demoBox(group, w, h, d, x, yBase, z, name){
+      var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), statusMat[0]);
+      m.position.set(x, yBase + h / 2, z);
+      m.name = name;
+      m.userData.supportRefs = [];
+      group.add(m);
+      return m;
+    }
+    function demoBlock(group, o){
+      var name = o.name, x0 = o.x0, z0 = o.z0, bx = o.baysX, bz = o.baysZ, floors = o.floors, sp = SP;
+      var W = bx * sp, D = bz * sp;
+      function letter(ix){ return String.fromCharCode(65 + ix); }
+      var found = demoBox(group, W + 1.2, 0.6, D + 1.2, x0 + W / 2, -0.6, z0 + D / 2, name + ' · Фундаментная плита');
+      var deck = demoBox(group, W + COL, SLAB, D + COL, x0 + W / 2, 0, z0 + D / 2, name + ' · Плита пола');
+      deck.userData.supportRefs = [found];
+      var belowSlab = deck;
+      for(var f = 1; f <= floors; f++){
+        var yBase = (f - 1) * FH;
+        var colMeshes = [];
+        for(var ix = 0; ix <= bx; ix++){
+          for(var iz = 0; iz <= bz; iz++){
+            var c = demoBox(group, COL, FH, COL, x0 + ix * sp, yBase, z0 + iz * sp,
+              name + ' · Колонна ' + letter(ix) + '-' + (iz + 1) + ' (' + f + ' эт.)');
+            c.userData.supportRefs = [belowSlab];
+            colMeshes.push(c);
+          }
+        }
+        var slab = demoBox(group, W + COL, SLAB, D + COL, x0 + W / 2, f * FH - SLAB, z0 + D / 2,
+          name + ' · Плита перекрытия ' + f + ' эт.');
+        slab.userData.supportRefs = colMeshes.slice();
+        var w1 = demoBox(group, 0.25, FH, sp, x0,     yBase, z0 + sp * 0.5,     name + ' · Стена-диафрагма (' + f + ' эт.)');
+        var w2 = demoBox(group, 0.25, FH, sp, x0 + W, yBase, z0 + D - sp * 0.5, name + ' · Стена-диафрагма (' + f + ' эт.)');
+        w1.userData.supportRefs = [belowSlab];
+        w2.userData.supportRefs = [belowSlab];
+        belowSlab = slab;
+      }
+    }
+    function demoCore(group, name, x, z, w, d, floors){
+      var below = null;
+      for(var f = 1; f <= floors; f++){
+        var seg = demoBox(group, w, FH, d, x, (f - 1) * FH, z, name + ' (' + f + ' эт.)');
+        seg.userData.supportRefs = below ? [below] : [];
+        below = seg;
+      }
+    }
+    function buildSchool(){
+      var g = new THREE.Group();
+      demoBlock(g, { name:'Блок 5', x0:0,  z0:0, baysX:3, baysZ:2, floors:4 });
+      demoBlock(g, { name:'Блок 6', x0:18, z0:0, baysX:3, baysZ:2, floors:4 });
+      demoBlock(g, { name:'Блок 7', x0:36, z0:0, baysX:3, baysZ:2, floors:4 });
+      demoBlock(g, { name:'Блок 8', x0:54, z0:0, baysX:3, baysZ:2, floors:4 });
+      demoBlock(g, { name:'Блок 9', x0:60, z0:12, baysX:2, baysZ:4, floors:4 });
+      demoBlock(g, { name:'Блок 2', x0:36, z0:36, baysX:6, baysZ:2, floors:4 });
+      demoBlock(g, { name:'Блок 1', x0:0,  z0:36, baysX:6, baysZ:2, floors:4 });
+      demoBlock(g, { name:'Блок 4', x0:0,  z0:12, baysX:2, baysZ:2, floors:3 });
+      demoBlock(g, { name:'Блок 3', x0:0,  z0:24, baysX:2, baysZ:2, floors:3 });
+      demoCore(g, 'Лестница · Л-1', 13, 13, 4, 4, 4);
+      demoCore(g, 'Лестница · Л-2', 59, 13, 4, 4, 4);
+      demoCore(g, 'Лестница · Л-3', 13, 35, 4, 4, 4);
+      demoCore(g, 'Лестница · Л-4', 59, 35, 4, 4, 4);
+      return g;
+    }
+    function openDemo(){
+      try {
+        var g = buildSchool();
+        onModelReady(g, 'демо-модель школы (9 блоков)', true);
+        setMsg('Демо открыта. Попробуйте: Ctrl+клик по нескольким элементам → «Объединить в группу».');
+      } catch(e){ window.__fail('Не удалось построить демо: ' + (e && e.message ? e.message : e)); }
+    }
+
+    // ---- загрузка файла модели ----
+    function loadFile(file){
+      var name = file.name;
+      var ext = name.split('.').pop().toLowerCase();
+      setMsg('Загрузка модели «' + name + '»…');
+      var url = URL.createObjectURL(file);
+      function done(){ URL.revokeObjectURL(url); }
+      try {
+        if(ext === 'glb' || ext === 'gltf'){
+          if(!gltfLoader){ done(); setMsg('Загрузчик 3D-моделей недоступен. Проверьте интернет и обновите страницу.', true); return; }
+          gltfLoader.load(url, function(g){ done(); onModelReady(g.scene || g.scenes[0], name, false); },
+            undefined, function(err){ done(); setMsg('Не удалось открыть GLB/glTF: ' + (err && err.message ? err.message : err), true); });
+        } else {
+          done();
+          setMsg('Формат .' + ext + ' не поддерживается. Нужен .glb или .gltf.', true);
+        }
+      } catch(e){ done(); setMsg('Ошибка: ' + e.message, true); }
+    }
+
+    // ---- обмен прогрессом ----
+    function downloadBlob(blob, fname){
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      // отложенная уборка: мгновенный revoke обрывал скачивание «через раз»
+      setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 2500);
+    }
+    function downloadJson(data, note){
+      downloadBlob(new Blob([JSON.stringify(data, null, 1)], { type:'application/json' }),
+        'progress-shkola-' + new Date().toISOString().slice(0, 10) + '.json');
+      addLog('файл прогресса скачан', '', note || '');
+    }
+    function collectAtts(){
+      var arr = [];
+      meta.forEach(function(m){ (m.att || []).forEach(function(a){ arr.push(a); }); });
+      groups.forEach(function(g){ (g.att || []).forEach(function(a){ arr.push(a); }); });
+      return arr;
+    }
+    function exportProgress(){
+      if(!meshes.length){ setMsg('Сначала загрузите модель.', true); return; }
+      saveToStore();
+      var data = {
+        app:'shkola-status', v:3,
+        signature:signature,
+        names:meshes.map(function(m){ return m.userData.dname; }),
+        statuses:statuses,
+        meta:meta,
+        groups:groupsToNames(),
+        log:logArr,
+        access:access
+      };
+      var atts = collectAtts();
+      if(!atts.length){
+        downloadJson(data);
+        setMsg('Файл прогресса скачан: статусы, даты, группы, доступ, журнал.');
+        return;
+      }
+      var szMb = Math.round(atts.reduce(function(s, a){ return s + (a.sz || 0); }, 0) / 1048576 * 10) / 10;
+      var withAtt = confirm('Включить вложения (фото и сканы, ~' + szMb + ' МБ) в файл прогресса?\n\nОК — с вложениями (файл можно целиком передать коллегам).\nОтмена — только данные, без файлов.');
+      if(!withAtt){
+        downloadJson(data, 'без вложений');
+        setMsg('Файл прогресса скачан (без вложений).');
+        return;
+      }
+      setMsg('Собираю вложения в файл…');
+      var attData = {};
+      var chain = Promise.resolve();
+      atts.forEach(function(a){
+        chain = chain.then(function(){ return idbGet(a.id); }).then(function(b){
+          if(!b) return;
+          return new Promise(function(res){
+            var r = new FileReader();
+            r.onload = function(){ attData[a.id] = { mt:a.mt, b64:String(r.result).split(',')[1] || '' }; res(); };
+            r.onerror = function(){ res(); };
+            r.readAsDataURL(b);
+          });
+        });
+      });
+      chain.then(function(){
+        data.attData = attData;
+        downloadJson(data, 'с вложениями ~' + szMb + ' МБ');
+        setMsg('Файл прогресса с вложениями скачан (~' + szMb + ' МБ).');
+      });
+    }
+    function importProgress(file){
+      var r = new FileReader();
+      r.onload = function(){
+        try {
+          var data = JSON.parse(r.result);
+          var st = Array.isArray(data) ? data : (data.statuses || data.s);
+          if(!Array.isArray(st)) throw new Error('в файле нет данных о статусах');
+          if(st.length !== meshes.length){
+            setMsg('Файл не подходит к этой модели: в файле ' + st.length + ' элементов, в модели ' + meshes.length + '. Откройте ту же модель.', true);
+            return;
+          }
+          applyPayload(data);
+          meshes.forEach(function(_, i){ applyStatus(i); });
+          setSelection(new Set(), -1);
+          var restored = 0;
+          if(data.attData){
+            for(var aid in data.attData){
+              try {
+                var bin = atob(data.attData[aid].b64 || '');
+                var u8 = new Uint8Array(bin.length);
+                for(var q = 0; q < bin.length; q++) u8[q] = bin.charCodeAt(q);
+                idbPut(aid, new Blob([u8], { type: data.attData[aid].mt || '' }));
+                restored++;
+              } catch(e2){}
+            }
+          }
+          saveToStore(); updateSummary(); renderLog(); updateRole();
+          addLog('импортирован файл прогресса', file.name, restored ? (restored + ' вложений') : '');
+          setMsg('Прогресс из файла загружен' + (restored ? ' (вложений: ' + restored + ')' : '') + '.');
+        } catch(e){ setMsg('Не удалось прочитать файл прогресса: ' + e.message, true); }
+      };
+      r.readAsText(file);
+    }
+    function resetAll(){
+      if(!meshes.length) return;
+      if(!ensureEdit()) return;
+      if(!confirm('Сбросить все статусы, даты, акты, группы и вложения?')) return;
+      collectAtts().forEach(function(a){ idbDel(a.id); });
+      statuses = statuses.map(function(){ return 0; });
+      meta = meshes.map(function(){ return blankMeta(); });
+      groups = []; groupOf = meshes.map(function(){ return -1; });
+      meshes.forEach(function(_, i){ applyStatus(i); });
+      addLog('полный сброс', '', '');
+      setSelection(new Set(), -1);
+      saveToStore(); updateSummary();
+      setMsg('Все статусы и данные сброшены.');
+    }
+
+    // ---- доступ: настройки ----
+    document.getElementById('btnAccess').onclick = function(){
+      if(accessBox.style.display !== 'none'){ accessBox.style.display = 'none'; return; }
+      if(access.pin){
+        var p = prompt('Введите PIN для настроек доступа:');
+        if(p === null) return;
+        if(hashPin(p) !== access.pin){ setMsg('Неверный PIN.', true); return; }
+      }
+      chkRestrict.checked = access.restrict;
+      edNames.value = access.editors.join('\n');
+      edPin.value = '';
+      accessBox.style.display = '';
+    };
+    document.getElementById('btnAccessSave').onclick = function(){
+      access.restrict = chkRestrict.checked;
+      access.editors = edNames.value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+      if(edPin.value) access.pin = hashPin(edPin.value);
+      if(access.restrict && !access.editors.length){
+        setMsg('Список редакторов пуст — ограничение не включено.', true);
+        access.restrict = false;
+        chkRestrict.checked = false;
+      }
+      accessBox.style.display = 'none';
+      addLog('изменены настройки доступа', '', access.restrict ? ('редакторов: ' + access.editors.length) : 'без ограничений');
+      updateRole();
+      saveToStore();
+      setMsg('Настройки доступа сохранены. Они уходят вместе с файлом прогресса.');
+    };
+
+    // ---- отчёты: данные ----
+    var STOREY_ORDER = ['Подвал','Этаж 1','Этаж 2','Этаж 3','Этаж 4','Покрытие'];
+    function repScopeVal(){
+      var v = document.getElementById('repScope').value;
+      return v === 'all' ? null : parseInt(v, 10);
+    }
+    function pctOf(d, t){ return t > 0 ? Math.round(100 * d / t) : 0; }
+    function computeReport(scope){
+      var R = { scopeLabel: scope ? ('Блок ' + scope) : 'Вся школа',
+        vz:[0,0,0,0], vu:[0,0,0,0], cnt:[0,0,0,0], volByStatus:[0,0,0,0],
+        rows:{}, elements:[], groupsR:[] };
+      for(var i = 0; i < meshes.length; i++){
+        if(scope && info[i].block !== scope) continue;
+        var v = vols[i] || 0, s = statuses[i];
+        var cyc = (info[i].cycle === 'нулевой') ? 'vz' : 'vu';
+        R[cyc][0] += v;
+        for(var m = 1; m <= 3; m++) if(s >= m) R[cyc][m] += v;
+        R.cnt[s]++; R.volByStatus[s] += v;
+        var k = scope ? (info[i].storey || '—') : ('Блок ' + (info[i].block === null ? '—' : info[i].block));
+        if(!R.rows[k]) R.rows[k] = [0,0,0,0];
+        R.rows[k][0] += v;
+        for(var m2 = 1; m2 <= 3; m2++) if(s >= m2) R.rows[k][m2] += v;
+        var gid = groupOf[i];
+        var src = gid >= 0 ? groups[gid] : meta[i];
+        R.elements.push({ name:meshes[i].userData.dname, type:info[i].type, storey:info[i].storey,
+          block:info[i].block, cycle:info[i].cycle, vol:v, s:s,
+          bd:src.bd || '', acts:src.acts || '', kn:src.kn || '', kd:src.kd || '',
+          grp: gid >= 0 ? groups[gid].name : '',
+          nph:(src.att||[]).filter(function(a){ return a.cat === 'photo'; }).length,
+          nex:(src.att||[]).filter(function(a){ return a.cat === 'exec'; }).length,
+          nks:(src.att||[]).filter(function(a){ return a.cat === 'ks2'; }).length });
+      }
+      groups.forEach(function(G){
+        var mem = scope ? G.members.filter(function(i){ return info[i].block === scope; }) : G.members;
+        if(!mem.length) return;
+        var gv = 0; mem.forEach(function(i){ gv += vols[i] || 0; });
+        R.groupsR.push({ name:G.name, n:mem.length, vol:gv, bd:G.bd || '', acts:G.acts || '',
+          kn:G.kn || '', kd:G.kd || '', att:(G.att || []).length });
+      });
+      return R;
+    }
+    function sortedRowKeys(R, scope){
+      var ks = Object.keys(R.rows);
+      if(scope) ks.sort(function(a, b){ return STOREY_ORDER.indexOf(a) - STOREY_ORDER.indexOf(b); });
+      else ks.sort(function(a, b){ return (parseInt(a.replace(/\D/g, ''), 10) || 99) - (parseInt(b.replace(/\D/g, ''), 10) || 99); });
+      return ks;
+    }
+
+    // ---- отчёт Excel ----
+    var xlsxP = null;
+    function ensureXLSX(){
+      if(xlsxP) return xlsxP;
+      setMsg('Загружаю модуль Excel…');
+      xlsxP = (typeof XLSX === 'undefined'
+        ? loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js')
+        : Promise.resolve()).then(function(){ return XLSX; });
+      xlsxP.catch(function(){ xlsxP = null; });
+      return xlsxP;
+    }
+    function pbar(p){ var n = Math.round(p / 5), s2 = ''; for(var i = 0; i < n; i++) s2 += '█'; return s2 + ' ' + p + '%'; }
+    function makeXlsxReport(){
+      if(!meshes.length){ setMsg('Сначала загрузите модель.', true); return; }
+      var scope = repScopeVal();
+      var R = computeReport(scope);
+      if(scope && !R.elements.length){ setMsg('В блоке ' + scope + ' нет элементов.', true); return; }
+      ensureXLSX().then(function(X){
+        var wb = X.utils.book_new();
+        var LB = ['', 'Построено', 'Исполнительная подписана', 'КС-2 подписан'];
+        var s1 = [];
+        s1.push(['ОТЧЁТ О СТАТУСЕ МОНОЛИТНОГО КАРКАСА']);
+        s1.push(['Школа, г. Калуга — ' + R.scopeLabel]);
+        s1.push(['Сформирован', new Date().toLocaleString('ru-RU'), 'Автор', currentUser() || '—']);
+        s1.push([]);
+        s1.push(['Готовность по объёму бетона, м³']);
+        s1.push(['Критерий', '0-цикл готово', '0-цикл всего', '0-цикл %', 'Выше нуля готово', 'Выше нуля всего', 'Выше нуля %', 'Общий %']);
+        for(var m = 1; m <= 3; m++){
+          s1.push([LB[m], Math.round(R.vz[m]), Math.round(R.vz[0]), pctOf(R.vz[m], R.vz[0]),
+                   Math.round(R.vu[m]), Math.round(R.vu[0]), pctOf(R.vu[m], R.vu[0]),
+                   pctOf(R.vz[m] + R.vu[m], R.vz[0] + R.vu[0])]);
+        }
+        s1.push([]);
+        s1.push([scope ? 'По этажам (% объёма)' : 'По блокам (% объёма)']);
+        s1.push(['Разрез', 'Объём, м³', 'Построено, м³', 'Диаграмма (построено)', '%', 'Исполнит. %', 'КС-2 %']);
+        sortedRowKeys(R, scope).forEach(function(k){
+          var r = R.rows[k];
+          s1.push([k, Math.round(r[0]), Math.round(r[1]), pbar(pctOf(r[1], r[0])), pctOf(r[1], r[0]), pctOf(r[2], r[0]), pctOf(r[3], r[0])]);
+        });
+        s1.push([]);
+        s1.push(['Количество элементов по статусам']);
+        STATUS.forEach(function(st, si){ s1.push([st.label, R.cnt[si]]); });
+        var ws1 = X.utils.aoa_to_sheet(s1);
+        ws1['!cols'] = [{wch:28},{wch:14},{wch:13},{wch:26},{wch:8},{wch:12},{wch:9},{wch:9}];
+        X.utils.book_append_sheet(wb, ws1, 'Сводка');
+
+        var s2 = [['Элемент','Тип','Этаж','Блок','Цикл','Объём, м³','Статус','Дата постройки','Акты (АОСР)','КС-2 №','КС-2 дата','Группа','Фото','Испол.док','КС-2 скан']];
+        R.elements.forEach(function(e2){
+          s2.push([e2.name, e2.type, e2.storey, e2.block, e2.cycle, Math.round(e2.vol * 10) / 10, STATUS[e2.s].label,
+                   e2.bd, e2.acts, e2.kn, e2.kd, e2.grp, e2.nph, e2.nex, e2.nks]);
+        });
+        var ws2 = X.utils.aoa_to_sheet(s2);
+        ws2['!cols'] = [{wch:46},{wch:17},{wch:9},{wch:6},{wch:10},{wch:9},{wch:23},{wch:13},{wch:42},{wch:10},{wch:11},{wch:24},{wch:6},{wch:9},{wch:9}];
+        X.utils.book_append_sheet(wb, ws2, 'Элементы');
+
+        var s3 = [['Группа','Элементов','Объём, м³','Дата постройки','Акты (АОСР)','КС-2 №','КС-2 дата','Вложений']];
+        R.groupsR.forEach(function(g){ s3.push([g.name, g.n, Math.round(g.vol * 10) / 10, g.bd, g.acts, g.kn, g.kd, g.att]); });
+        X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(s3), 'Группы');
+
+        var s4 = [['Когда','Кто','Действие','Объект','Детали']];
+        logArr.forEach(function(L){ s4.push([fmtTs(L.t), L.u, L.a, L.e, L.d]); });
+        X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(s4), 'Журнал');
+
+        var out = X.write(wb, { bookType:'xlsx', type:'array' });
+        downloadBlob(new Blob([out], { type:'application/octet-stream' }),
+          'otchet-shkola-' + (scope || 'vsya') + '-' + new Date().toISOString().slice(0, 10) + '.xlsx');
+        addLog('отчёт Excel', R.scopeLabel, '');
+        setMsg('Отчёт Excel сформирован: ' + R.scopeLabel + '.');
+      }).catch(function(e){ setMsg('Не удалось сформировать Excel: ' + (e && e.message ? e.message : 'нет сети'), true); });
+    }
+
+    // ---- отчёт PDF (окно печати) ----
+    function pngBars(title, rows){
+      var W = 1000, rh = 34, H = 70 + rows.length * rh;
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var g = cv.getContext('2d');
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#111827'; g.font = 'bold 20px Arial'; g.fillText(title, 20, 32);
+      rows.forEach(function(r, i){
+        var y = 58 + i * rh;
+        g.fillStyle = '#374151'; g.font = '14px Arial'; g.fillText(r.label, 20, y + 16);
+        var x0 = 190, bw = W - x0 - 230;
+        g.fillStyle = '#E5E7EB'; g.fillRect(x0, y + 2, bw, 20);
+        var wpx = Math.round(bw * Math.min(100, r.pct) / 100);
+        g.fillStyle = (r.pct >= 100) ? '#16A34A' : '#2563EB';
+        g.fillRect(x0, y + 2, wpx, 20);
+        g.fillStyle = '#111827'; g.font = 'bold 13px Arial';
+        g.fillText(r.pct + '%' + (r.sub ? '  (' + r.sub + ')' : ''), x0 + bw + 10, y + 17);
+      });
+      return cv.toDataURL('image/png');
+    }
+    function pngDonut(title, parts){
+      var W = 560, H = 300;
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var g = cv.getContext('2d');
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#111827'; g.font = 'bold 20px Arial'; g.fillText(title, 20, 32);
+      var cx = 150, cy = 175, R0 = 96, r0 = 55;
+      var tot = 0; parts.forEach(function(p){ tot += p.val; }); if(!tot) tot = 1;
+      var a = -Math.PI / 2;
+      parts.forEach(function(p){
+        var a2 = a + 2 * Math.PI * p.val / tot;
+        g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R0, a, a2); g.closePath();
+        g.fillStyle = p.color; g.fill(); a = a2;
+      });
+      g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx, cy, r0, 0, 7); g.fill();
+      var ly = 86;
+      parts.forEach(function(p){
+        g.fillStyle = p.color; g.fillRect(300, ly - 12, 14, 14);
+        g.fillStyle = '#111827'; g.font = '13px Arial';
+        g.fillText(p.label + ' — ' + Math.round(100 * p.val / tot) + '% (' + fmtVol(p.val) + ' м³)', 322, ly);
+        ly += 26;
+      });
+      return cv.toDataURL('image/png');
+    }
+    function shrinkBlob(blob, maxW){
+      return new Promise(function(res){
+        var u = URL.createObjectURL(blob);
+        var im = new Image();
+        im.onload = function(){
+          var k = Math.min(1, maxW / im.width);
+          var cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(im.width * k));
+          cv.height = Math.max(1, Math.round(im.height * k));
+          cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+          URL.revokeObjectURL(u);
+          try { res(cv.toDataURL('image/jpeg', 0.72)); } catch(e){ res(null); }
+        };
+        im.onerror = function(){ URL.revokeObjectURL(u); res(null); };
+        im.src = u;
+      });
+    }
+    function collectScopeAtts(scope){
+      var out = [];
+      for(var i = 0; i < meshes.length; i++){
+        if(scope && info[i].block !== scope) continue;
+        if(groupOf[i] >= 0) continue;
+        (meta[i].att || []).forEach(function(a){ out.push({ a:a, owner: meshes[i].userData.dname }); });
+      }
+      groups.forEach(function(G){
+        var ok = !scope || G.members.some(function(i){ return info[i].block === scope; });
+        if(!ok) return;
+        (G.att || []).forEach(function(a){ out.push({ a:a, owner: 'Группа «' + G.name + '»' }); });
+      });
+      return out;
+    }
+    function galHtml(list, empty){
+      if(!list.length) return '<div class="mut">' + empty + '</div>';
+      var h = '<div class="gal">';
+      list.forEach(function(x){
+        h += '<div class="ph nobrk">';
+        if(x.du) h += '<img src="' + x.du + '">';
+        else h += '<div class="doccard">' + (/^video\//.test(x.a.mt || '') ? '🎬' : '📄') + ' ' + esc(x.a.n) + '</div>';
+        h += '<div class="cap">' + esc(x.owner) + '<br>' + esc(x.a.n) + ' · ' + fmtTs(x.a.ts) + '</div></div>';
+      });
+      return h + '</div>';
+    }
+    function buildReportHtml(R, scope, ch, photos, execs, kss){
+      var tz = R.vz[0], tu = R.vu[0], tall = tz + tu;
+      var LB = ['', 'Построено', 'Исполнительная подписана', 'КС-2 подписан'];
+      var css = '@page{size:A4;margin:12mm}body{font-family:Arial,Helvetica,sans-serif;color:#111827;margin:0;padding:26px;max-width:980px}h1{font-size:22px;margin:0 0 2px}h2{font-size:15px;border-bottom:2px solid #111827;padding-bottom:4px;margin:24px 0 8px;page-break-after:avoid}.mut{color:#6B7280;font-size:12px}table{border-collapse:collapse;width:100%;font-size:11px;margin:8px 0}th,td{border:1px solid #D1D5DB;padding:4px 6px;text-align:left;vertical-align:top}th{background:#F3F4F6}img.chart{max-width:100%;margin:6px 0;page-break-inside:avoid}.gal{display:flex;flex-wrap:wrap;gap:10px}.ph{width:160px}.ph img{width:160px;height:115px;object-fit:cover;border:1px solid #D1D5DB;border-radius:4px}.cap{font-size:9.5px;color:#374151;line-height:1.35;word-break:break-word;margin-top:2px}.doccard{width:160px;min-height:60px;border:1px solid #D1D5DB;border-radius:4px;padding:8px;font-size:10px;word-break:break-word}.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.nobrk{page-break-inside:avoid}.kpi{display:flex;gap:14px;margin:12px 0}.kpi div{border:1px solid #D1D5DB;border-radius:6px;padding:10px 14px}.kpi b{font-size:20px;display:block}button.pr{position:fixed;top:10px;right:10px;padding:10px 16px;font-size:14px;cursor:pointer}@media print{button.pr{display:none}}';
+      var h = '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Отчёт — ' + esc(R.scopeLabel) + '</title><style>' + css + '</style></head><body>';
+      h += '<button class="pr" onclick="window.print()">Печать / Сохранить в PDF</button>';
+      h += '<h1>Статус монолитного каркаса — ' + esc(R.scopeLabel) + '</h1>';
+      h += '<div class="mut">Школа, г. Калуга · сформирован ' + new Date().toLocaleString('ru-RU') + (currentUser() ? ' · ' + esc(currentUser()) : '') + '</div>';
+      h += '<div class="kpi"><div><b>' + pctOf(R.vz[1] + R.vu[1], tall) + '%</b>построено, по объёму</div><div><b>' + pctOf(R.vz[2] + R.vu[2], tall) + '%</b>исполнительная</div><div><b>' + pctOf(R.vz[3] + R.vu[3], tall) + '%</b>КС-2</div><div><b>' + fmtVol(tall) + '</b>м³ бетона всего</div></div>';
+      h += '<h2>Готовность по объёму</h2>';
+      h += '<table><tr><th>Критерий</th><th>Нулевой цикл</th><th>Выше нуля</th><th>Общий</th></tr>';
+      for(var m = 1; m <= 3; m++){
+        h += '<tr><td>' + LB[m] + '</td><td>' + pctOf(R.vz[m], tz) + '% (' + fmtVol(R.vz[m]) + ' / ' + fmtVol(tz) + ' м³)</td><td>' + pctOf(R.vu[m], tu) + '% (' + fmtVol(R.vu[m]) + ' / ' + fmtVol(tu) + ' м³)</td><td>' + pctOf(R.vz[m] + R.vu[m], tall) + '%</td></tr>';
+      }
+      h += '</table>';
+      h += '<img class="chart" src="' + ch.bars + '">';
+      h += '<img class="chart" src="' + ch.donut + '">';
+      h += '<img class="chart" src="' + ch.ks + '">';
+      h += '<h2>' + (scope ? 'Сводка по этажам' : 'Сводка по блокам') + '</h2>';
+      h += '<table><tr><th>' + (scope ? 'Этаж' : 'Блок') + '</th><th>Объём, м³</th><th>Построено</th><th>Исполнительная</th><th>КС-2</th></tr>';
+      sortedRowKeys(R, scope).forEach(function(k){
+        var r = R.rows[k];
+        h += '<tr><td>' + esc(k) + '</td><td>' + fmtVol(r[0]) + '</td><td>' + pctOf(r[1], r[0]) + '% (' + fmtVol(r[1]) + ')</td><td>' + pctOf(r[2], r[0]) + '%</td><td>' + pctOf(r[3], r[0]) + '%</td></tr>';
+      });
+      h += '</table>';
+      h += '<h2>Группы (захватки)</h2>';
+      if(R.groupsR.length){
+        h += '<table><tr><th>Группа</th><th>Эл.</th><th>Объём, м³</th><th>Дата постройки</th><th>Акты (АОСР)</th><th>КС-2</th></tr>';
+        R.groupsR.forEach(function(g){
+          h += '<tr><td>' + esc(g.name) + '</td><td>' + g.n + '</td><td>' + fmtVol(g.vol) + '</td><td>' + esc(fmtDate(g.bd)) + '</td><td>' + esc(g.acts) + '</td><td>' + esc(g.kn ? '№' + g.kn : '') + (g.kd ? ' от ' + fmtDate(g.kd) : '') + '</td></tr>';
+        });
+        h += '</table>';
+      } else h += '<div class="mut">Групп нет.</div>';
+      if(scope){
+        h += '<h2>Элементы блока (' + R.elements.length + ')</h2>';
+        h += '<table><tr><th>Элемент</th><th>Этаж</th><th>м³</th><th>Статус</th><th>Дата</th><th>Акты</th><th>КС-2</th></tr>';
+        R.elements.forEach(function(e2){
+          h += '<tr><td>' + esc(e2.name) + '</td><td>' + esc(e2.storey) + '</td><td>' + fmtVol(e2.vol) + '</td><td><span class="dot" style="background:' + STATUS[e2.s].css + '"></span>' + STATUS[e2.s].label + '</td><td>' + esc(fmtDate(e2.bd)) + '</td><td>' + esc(e2.acts) + '</td><td>' + esc(e2.kn ? '№' + e2.kn : '') + (e2.kd ? ' от ' + fmtDate(e2.kd) : '') + '</td></tr>';
+        });
+        h += '</table>';
+      } else {
+        h += '<div class="mut">Полный поэлементный список (' + R.elements.length + ' поз.) — в отчёте Excel.</div>';
+      }
+      h += '<h2>Фотофиксация (' + photos.length + ')</h2>' + galHtml(photos, 'Фото не загружены.');
+      h += '<h2>Исполнительная документация (' + execs.length + ')</h2>' + galHtml(execs, 'Сканы не загружены.');
+      h += '<h2>КС-2 (' + kss.length + ')</h2>' + galHtml(kss, 'Сканы КС-2 не загружены.');
+      h += '<div class="mut" style="margin-top:26px">Сформировано приложением «Школа · статус каркаса».</div>';
+      h += '<scr' + 'ipt>setTimeout(function(){ window.print(); }, 800);</scr' + 'ipt>';
+      h += '</body></html>';
+      return h;
+    }
+    function makePdfReport(){
+      if(!meshes.length){ setMsg('Сначала загрузите модель.', true); return; }
+      var scope = repScopeVal();
+      var R = computeReport(scope);
+      if(scope && !R.elements.length){ setMsg('В блоке ' + scope + ' нет элементов.', true); return; }
+      var w = window.open('', '_blank');
+      if(!w){ setMsg('Браузер заблокировал окно отчёта — разрешите всплывающие окна для этой страницы.', true); return; }
+      w.document.write('<meta charset="utf-8"><title>Отчёт…</title><body style="font-family:Arial;padding:40px;color:#374151">Формирую отчёт…</body>');
+      setMsg('Формирую PDF-отчёт…');
+      var keys = sortedRowKeys(R, scope);
+      var imgBars = pngBars('Построено, % объёма бетона — ' + (scope ? 'по этажам' : 'по блокам'),
+        keys.map(function(k){ var r = R.rows[k]; return { label:k, pct:pctOf(r[1], r[0]), sub: fmtVol(r[1]) + ' / ' + fmtVol(r[0]) + ' м³' }; }));
+      var imgDonut = pngDonut('Распределение объёма по статусам',
+        STATUS.map(function(st, si){ return { label: st.label, val: R.volByStatus[si], color: st.css }; }));
+      var imgKs = pngBars('Закрыто КС-2, % объёма',
+        keys.map(function(k){ var r = R.rows[k]; return { label:k, pct:pctOf(r[3], r[0]), sub: fmtVol(r[3]) + ' м³' }; }));
+      var atts = collectScopeAtts(scope);
+      var photos = atts.filter(function(x){ return x.a.cat === 'photo'; }).slice(0, 24);
+      var execs  = atts.filter(function(x){ return x.a.cat === 'exec'; }).slice(0, 24);
+      var kss    = atts.filter(function(x){ return x.a.cat === 'ks2'; }).slice(0, 16);
+      var all = photos.concat(execs, kss);
+      var done = 0;
+      var chain = Promise.resolve();
+      all.forEach(function(x){
+        chain = chain.then(function(){
+          done++;
+          if(done % 4 === 0) setMsg('Готовлю отчёт: вложения ' + done + '/' + all.length + '…');
+          if(!/^image\//.test(x.a.mt || '')) return null;
+          return idbGet(x.a.id).then(function(b){ return b ? shrinkBlob(b, 340) : null; }).catch(function(){ return null; });
+        }).then(function(du){ x.du = du || null; });
+      });
+      chain.then(function(){
+        var html = buildReportHtml(R, scope, { bars:imgBars, donut:imgDonut, ks:imgKs }, photos, execs, kss);
+        w.document.open();
+        w.document.write(html);
+        w.document.close();
+        addLog('отчёт PDF', R.scopeLabel, '');
+        setMsg('Отчёт открыт в новом окне. В диалоге печати выберите «Сохранить как PDF».');
+      });
+    }
+
+    // ---- общая база через Яндекс.Диск (включается токеном в шапке файла) ----
+    var yd = { on:false, tok:'', timer:null, poll:null, pushing:false, applying:false, lastTs:0 };
+    var cloudStateEl = document.getElementById('cloudState');
+    function cloudMsg(t){ if(cloudStateEl) cloudStateEl.textContent = 'Яндекс.Диск: ' + t; }
+    var YD_API = 'https://cloud-api.yandex.net/v1/disk';
+    var YD_DIR = 'disk:/ШколаСтатус';
+    function ydFetch(url, opt){
+      opt = opt || {};
+      var h = { 'Authorization':'OAuth ' + yd.tok };
+      for(var k in (opt.headers || {})) h[k] = opt.headers[k];
+      opt.headers = h;
+      return fetch(url, opt);
+    }
+    function cloudDocId(){
+      return (signature || '').replace(/[^0-9A-Za-zА-Яа-яЁё._-]+/g, '_').slice(0, 120) || 'objekt';
+    }
+    function ydStatePath(){ return YD_DIR + '/' + cloudDocId() + '.json'; }
+    function ydMkdir(path){
+      return ydFetch(YD_API + '/resources?path=' + encodeURIComponent(path), { method:'PUT' })
+        .then(function(r){ if(r.status === 201 || r.status === 409) return true; throw new Error('код ' + r.status); });
+    }
+    function cloudInit(){
+      if(!window.YADISK_TOKEN) return;
+      yd.tok = String(window.YADISK_TOKEN).trim();
+      cloudMsg('подключаюсь…');
+      ydFetch(YD_API + '?fields=total_space').then(function(r){
+        if(r.status === 401) throw new Error('токен не подходит — получите новый на yandex.ru/dev/disk/poligon');
+        if(!r.ok) throw new Error('код ' + r.status);
+        return ydMkdir(YD_DIR);
+      }).then(function(){ return ydMkdir(YD_DIR + '/файлы'); })
+      .then(function(){
+        yd.on = true;
+        cloudMsg('подключено — жду модель…');
+        cloudAttach();
+      }).catch(function(e){
+        cloudMsg('не подключилось: ' + (e && e.message ? e.message : 'сеть/доступ') + ' — работаем автономно.');
+      });
+    }
+    function cloudAttach(){
+      if(!yd.on || !meshes.length) return;
+      if(yd.poll){ clearInterval(yd.poll); yd.poll = null; }
+      cloudPullNow(true);
+      yd.poll = setInterval(function(){ cloudPullNow(false); }, 9000);
+    }
+    function metaSparse(){
+      var o = {};
+      for(var i = 0; i < meta.length; i++){
+        var m = meta[i];
+        if(m.bd || m.acts || m.kn || m.kd || (m.att && m.att.length)){
+          o[i] = { bd:m.bd || '', acts:m.acts || '', kn:m.kn || '', kd:m.kd || '', att:m.att || [] };
+        }
+      }
+      return o;
+    }
+    function cloudPayload(){
+      return { v:3, ts:Date.now(), by: currentUser() || 'без имени',
+        s: statuses.join(''), m: metaSparse(), g: groupsToNames(),
+        log: logArr.slice(0, 300), acc: access };
+    }
+    function cloudPushNow(){
+      if(!yd.on || yd.applying || yd.pushing) return;
+      yd.pushing = true;
+      var payload = cloudPayload();
+      var body = JSON.stringify(payload);
+      ydFetch(YD_API + '/resources/upload?path=' + encodeURIComponent(ydStatePath()) + '&overwrite=true')
+        .then(function(r){ if(!r.ok) throw new Error('код ' + r.status); return r.json(); })
+        .then(function(j){ return fetch(j.href, { method: j.method || 'PUT', body: body }); })
+        .then(function(r){
+          if(!(r.status === 201 || r.status === 200 || r.status === 202)) throw new Error('код ' + r.status);
+          yd.lastTs = payload.ts;
+          cloudMsg('синхронизировано · ' + fmtTs(Date.now()) + ' · объект: ' + cloudDocId().slice(0, 30));
+        })
+        .catch(function(e){ cloudMsg('не записалось: ' + (e && e.message ? e.message : 'сеть')); })
+        .then(function(){ yd.pushing = false; });
+    }
+    function cloudPush(){
+      if(!yd.on || yd.applying) return;
+      if(yd.timer) clearTimeout(yd.timer);
+      yd.timer = setTimeout(cloudPushNow, 1500);
+    }
+    function cloudPullNow(first){
+      if(!yd.on || yd.pushing || yd.applying || !meshes.length) return;
+      ydFetch(YD_API + '/resources/download?path=' + encodeURIComponent(ydStatePath()))
+        .then(function(r){
+          if(r.status === 404){ if(first) cloudPushNow(); return null; }
+          if(!r.ok) throw new Error('код ' + r.status);
+          return r.json();
+        })
+        .then(function(j){ if(!j) return null; return fetch(j.href).then(function(r2){ if(!r2.ok) throw new Error('код ' + r2.status); return r2.json(); }); })
+        .then(function(d){ if(d) applyCloud(d); })
+        .catch(function(e){ if(first) cloudMsg('не читается: ' + (e && e.message ? e.message : 'сеть')); });
+    }
+    function applyCloud(d){
+      if(!d || typeof d.s !== 'string') return;
+      if(d.ts && d.ts <= yd.lastTs) return;
+      if(d.s.length !== meshes.length){ cloudMsg('на Диске другой объект (' + d.s.length + ' эл.) — проверьте модель.'); return; }
+      yd.applying = true;
+      try {
+        var stArr = d.s.split('').map(function(c){ return (+c) || 0; });
+        var mArr = meshes.map(function(){ return blankMeta(); });
+        if(d.m) for(var k in d.m){
+          var x = d.m[k], i = +k;
+          if(mArr[i]) mArr[i] = { bd:x.bd || '', acts:x.acts || '', kn:x.kn || '', kd:x.kd || '', att:Array.isArray(x.att) ? x.att : [] };
+        }
+        applyPayload({ s:stArr, m:mArr, g:d.g, log:d.log, acc:d.acc });
+        meshes.forEach(function(_, i2){ applyStatus(i2); });
+        try { localStorage.setItem(storeKey(), JSON.stringify({ v:3, s:statuses, m:meta, g:groupsToNames(), log:logArr, acc:access })); } catch(e){}
+        updateSummary(); renderLog(); updateRole(); showSel();
+        yd.lastTs = d.ts || Date.now();
+        cloudMsg('обновлено · ' + (d.by || '') + ' · ' + fmtTs(d.ts || Date.now()));
+      } finally { yd.applying = false; }
+    }
+
+    // файлы вложений на Яндекс.Диске (общие для команды)
+    function ydAttPath(rec){
+      return YD_DIR + '/файлы/' + rec.id + '_' + String(rec.n || 'file').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 90);
+    }
+    function ydUploadAtt(rec, blob){
+      if(!yd.on) return Promise.resolve(false);
+      var p = ydAttPath(rec);
+      return ydFetch(YD_API + '/resources/upload?path=' + encodeURIComponent(p) + '&overwrite=true')
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(j){ return fetch(j.href, { method: j.method || 'PUT', body: blob }); })
+        .then(function(r){
+          if(!(r.status === 201 || r.status === 200 || r.status === 202)) throw 0;
+          rec.yp = p;
+          saveToStore();
+          return true;
+        })
+        .catch(function(){ return false; });
+    }
+    function ydFetchAtt(rec){
+      if(!yd.on || !rec || !rec.yp) return Promise.resolve(null);
+      return ydFetch(YD_API + '/resources/download?path=' + encodeURIComponent(rec.yp))
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(j){ return fetch(j.href); })
+        .then(function(r){ if(!r.ok) throw 0; return r.blob(); })
+        .catch(function(){ return null; });
+    }
+    function ydDeleteAtt(rec){
+      if(!yd.on || !rec.yp) return;
+      ydFetch(YD_API + '/resources?path=' + encodeURIComponent(rec.yp) + '&permanently=true', { method:'DELETE' }).catch(function(){});
+    }
+
+    // ---- кнопки и переключатели ----
+    document.getElementById('btnLoad').onclick = function(){ fileInput.click(); };
+    document.getElementById('btnDemo').onclick = openDemo;
+    document.getElementById('btnSave').onclick = exportProgress;
+    document.getElementById('btnImport').onclick = function(){ progressInput.click(); };
+    document.getElementById('btnReset').onclick = resetAll;
+    document.getElementById('btnHome').onclick = function(){ if(homeView) flyTo(homeView.p, homeView.t); };
+    document.getElementById('btnRepXlsx').onclick = makeXlsxReport;
+    document.getElementById('btnRepPdf').onclick = makePdfReport;
+
+    btnMulti.onclick = function(){
+      selMode = !selMode;
+      btnMulti.classList.toggle('on', selMode);
+      btnMulti.textContent = selMode ? 'Мультивыбор: вкл' : 'Мультивыбор';
+      setMsg(selMode ? 'Мультивыбор включён: каждый клик добавляет или убирает элемент из выборки.' : 'Мультивыбор выключен.');
+    };
+
+    chkQuick.onchange = function(e){
+      quick = e.target.checked;
+      setMsg(quick ? 'Клик переключает статус по кругу.' : 'Клик только выбирает; статус — кнопками в карточке.');
+    };
+    chkLabels.onchange = function(e){
+      if(labelsGroup) labelsGroup.visible = e.target.checked;
+    };
+    metricSel.onchange = function(e){
+      metric = parseInt(e.target.value, 10) || 1;
+      updateStats();
+    };
+
+    fileInput.onchange = function(e){ if(e.target.files[0]) loadFile(e.target.files[0]); e.target.value = ''; };
+    progressInput.onchange = function(e){ if(e.target.files[0]) importProgress(e.target.files[0]); e.target.value = ''; };
+
+    ['dragover','dragenter'].forEach(function(ev){ viewer.addEventListener(ev, function(e){ e.preventDefault(); viewer.classList.add('drag'); }); });
+    ['dragleave','drop'].forEach(function(ev){ viewer.addEventListener(ev, function(e){ e.preventDefault(); viewer.classList.remove('drag'); }); });
+    viewer.addEventListener('drop', function(e){ var f = e.dataTransfer.files[0]; if(f) loadFile(f); });
+
+    window.addEventListener('error', function(e){ setMsg('Техническая ошибка: ' + (e.message || e.error), true); });
+    // страховка сохранения: пишем состояние при сворачивании/закрытии вкладки
+    window.addEventListener('pagehide', function(){ try { saveToStore(); } catch(e){} });
+    document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden'){ try { saveToStore(); } catch(e){} } });
+
+    updateSummary();
+    renderLog();
+    updateRole();
+    showSel();
+    cloudInit();
+    if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    }
+    if(/^https?:/.test(location.protocol) && gltfLoader){
+      setMsg('Ищу модель рядом с приложением…');
+      gltfLoader.load('./shkola-model.glb',
+        function(g){ onModelReady(g.scene || g.scenes[0], 'shkola-model.glb', false); },
+        undefined,
+        function(){ setMsg('Нажмите «Загрузить модель школы» и выберите файл shkola-model.glb.'); });
+    }
+
+  } catch(e){
+    window.__fail('Ошибка инициализации: ' + (e && e.message ? e.message : e));
+  }
+  };
+  if(window.__libsReady) window.__startApp(); else window.__onLibs = window.__startApp;
+  </script>
+</body>
+</html>
